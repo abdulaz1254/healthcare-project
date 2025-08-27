@@ -1,0 +1,1494 @@
+{
+  "treatments": [
+    {
+      "treatmentId": "T_PHA_CAR_001",
+      "name": "Antihypertensive Therapy with ACE Inhibitors",
+      "description": "First-line pharmacological treatment for hypertension using angiotensin-converting enzyme inhibitors to reduce blood pressure and cardiovascular risk.",
+      "type": "pharmacological",
+      "category": "chronic_management",
+      "conditions": [
+        {
+          "condition": "Hypertension",
+          "icd10Code": "I10",
+          "severity": "any",
+          "stage": "Stage 1-2",
+          "primaryIndication": true
+        },
+        {
+          "condition": "Heart Failure",
+          "icd10Code": "I50",
+          "severity": "any",
+          "primaryIndication": false
+        }
+      ],
+      "targetPopulation": {
+        "ageGroups": ["adult", "elderly"],
+        "gender": ["all"],
+        "comorbidities": [
+          {
+            "condition": "diabetes",
+            "impact": "monitor_closely"
+          },
+          {
+            "condition": "kidney disease",
+            "impact": "modify_dose"
+          }
+        ],
+        "specialPopulations": [
+          {
+            "population": "pregnancy",
+            "recommendation": "Contraindicated - use methyldopa or nifedipine instead"
+          },
+          {
+            "population": "renal_impairment",
+            "recommendation": "Start with lower dose, monitor creatinine and potassium closely"
+          }
+        ]
+      },
+      "medications": [
+        {
+          "medicationId": "MED_LISINOPRIL_001",
+          "name": {
+            "generic": "lisinopril",
+            "brand": ["Prinivil", "Zestril"],
+            "international": [
+              {
+                "name": "Lisinopril",
+                "country": "International"
+              }
+            ]
+          },
+          "category": "antihypertensive",
+          "classification": {
+            "atcCode": "C09AA03",
+            "therapeuticClass": "ACE Inhibitor",
+            "pharmacologicalClass": "Angiotensin-Converting Enzyme Inhibitor"
+          },
+          "dosage": {
+            "strength": "10",
+            "unit": "mg",
+            "form": "tablet",
+            "route": "oral"
+          },
+          "frequency": {
+            "timesPerDay": 1,
+            "interval": "once_daily",
+            "specificTimes": ["08:00"],
+            "withFood": "irrelevant"
+          },
+          "duration": {
+            "type": "chronic",
+            "value": null,
+            "unit": null,
+            "maxDuration": {
+              "value": null,
+              "unit": null
+            }
+          },
+          "indications": [
+            {
+              "condition": "Hypertension",
+              "icd10Code": "I10",
+              "severity": "any",
+              "lineOfTherapy": "first_line",
+              "evidenceLevel": "established"
+            }
+          ],
+          "contraindications": [
+            {
+              "type": "absolute",
+              "condition": "Pregnancy",
+              "description": "Teratogenic effects, can cause fetal renal dysfunction",
+              "severity": "life_threatening"
+            },
+            {
+              "type": "absolute",
+              "condition": "Angioedema history with ACE inhibitors",
+              "description": "Risk of recurrent life-threatening angioedema",
+              "severity": "life_threatening"
+            },
+            {
+              "type": "relative",
+              "condition": "Bilateral renal artery stenosis",
+              "description": "Risk of acute kidney injury",
+              "severity": "severe"
+            }
+          ],
+          "sideEffects": [
+            {
+              "effect": "Dry cough",
+              "frequency": "common",
+              "severity": "mild",
+              "system": "respiratory",
+              "onset": "early",
+              "reversibility": "reversible"
+            },
+            {
+              "effect": "Hyperkalemia",
+              "frequency": "uncommon",
+              "severity": "moderate",
+              "system": "metabolic",
+              "onset": "early",
+              "reversibility": "reversible"
+            },
+            {
+              "effect": "Angioedema",
+              "frequency": "rare",
+              "severity": "life_threatening",
+              "system": "dermatological",
+              "onset": "immediate",
+              "reversibility": "reversible"
+            },
+            {
+              "effect": "Acute kidney injury",
+              "frequency": "uncommon",
+              "severity": "severe",
+              "system": "renal",
+              "onset": "early",
+              "reversibility": "reversible"
+            }
+          ],
+          "interactions": [
+            {
+              "drug": "potassium supplements",
+              "severity": "moderate",
+              "mechanism": "Additive hyperkalemia risk",
+              "effect": "Increased serum potassium levels",
+              "management": "Monitor potassium levels, consider dose reduction",
+              "evidence": "established"
+            },
+            {
+              "drug": "nsaids",
+              "severity": "moderate",
+              "mechanism": "Reduced ACE inhibitor efficacy, increased nephrotoxicity risk",
+              "effect": "Decreased antihypertensive effect, acute kidney injury",
+              "management": "Monitor blood pressure and renal function, use lowest effective NSAID dose",
+              "evidence": "established"
+            }
+          ],
+          "monitoring": [
+            {
+              "parameter": "Blood pressure",
+              "frequency": "Weekly for 4 weeks, then monthly",
+              "normalRange": "<140/90 mmHg",
+              "actionRequired": "Adjust dose if not at goal",
+              "priority": "critical"
+            },
+            {
+              "parameter": "Serum creatinine",
+              "frequency": "Baseline, 1-2 weeks after initiation, then every 6 months",
+              "normalRange": "<1.5 mg/dL or <30% increase from baseline",
+              "actionRequired": "Discontinue if >30% increase",
+              "priority": "important"
+            },
+            {
+              "parameter": "Serum potassium",
+              "frequency": "Baseline, 1-2 weeks after initiation, then every 6 months",
+              "normalRange": "3.5-5.0 mEq/L",
+              "actionRequired": "Hold if >5.5 mEq/L",
+              "priority": "important"
+            }
+          ],
+          "specialInstructions": [
+            {
+              "instruction": "Take at the same time each day",
+              "importance": "important",
+              "category": "administration"
+            },
+            {
+              "instruction": "Do not stop suddenly without consulting physician",
+              "importance": "critical",
+              "category": "safety"
+            },
+            {
+              "instruction": "Report persistent dry cough to healthcare provider",
+              "importance": "important",
+              "category": "monitoring"
+            }
+          ],
+          "cost": {
+            "averagePrice": 15.50,
+            "currency": "USD",
+            "priceRange": {
+              "min": 10.00,
+              "max": 25.00
+            },
+            "insuranceCovered": true
+          }
+        }
+      ],
+      "procedures": [],
+      "lifestyleInterventions": [
+        {
+          "interventionId": "LI_DIET_DASH_001",
+          "name": "DASH Diet Implementation",
+          "category": "diet",
+          "type": "dietary",
+          "description": "Dietary Approaches to Stop Hypertension - evidence-based eating plan to reduce blood pressure through increased fruits, vegetables, whole grains, and reduced sodium.",
+          "goals": [
+            {
+              "goal": "Reduce sodium intake to <2300mg daily",
+              "measurable": "Track daily sodium consumption",
+              "timeframe": "4-6 weeks",
+              "priority": "primary"
+            },
+            {
+              "goal": "Consume 8-10 servings of fruits and vegetables daily",
+              "measurable": "Food diary tracking",
+              "timeframe": "2-4 weeks",
+              "priority": "primary"
+            },
+            {
+              "goal": "Achieve 5-10 mmHg reduction in systolic BP",
+              "measurable": "Weekly blood pressure monitoring",
+              "timeframe": "8-12 weeks",
+              "priority": "primary"
+            }
+          ],
+          "instructions": [
+            {
+              "step": 1,
+              "instruction": "Replace processed foods with fresh fruits and vegetables",
+              "importance": "essential",
+              "frequency": "daily"
+            },
+            {
+              "step": 2,
+              "instruction": "Choose whole grain breads, cereals, and pasta",
+              "importance": "important",
+              "frequency": "daily"
+            },
+            {
+              "step": 3,
+              "instruction": "Include low-fat dairy products 2-3 times daily",
+              "importance": "important",
+              "frequency": "daily"
+            },
+            {
+              "step": 4,
+              "instruction": "Limit red meat to 3 oz portions, 2-3 times per week",
+              "importance": "essential",
+              "frequency": "weekly"
+            },
+            {
+              "step": 5,
+              "instruction": "Use herbs and spices instead of salt for flavoring",
+              "importance": "essential",
+              "frequency": "daily"
+            }
+          ],
+          "contraindications": [
+            {
+              "condition": "Chronic kidney disease stage 4-5",
+              "reason": "May require protein and potassium restrictions",
+              "severity": "relative"
+            }
+          ],
+          "monitoring": [
+            {
+              "parameter": "Blood pressure",
+              "method": "home monitoring",
+              "frequency": "Weekly",
+              "targetRange": "Reduction of 5-10 mmHg systolic"
+            },
+            {
+              "parameter": "Weight",
+              "method": "self_monitoring",
+              "frequency": "Weekly",
+              "targetRange": "Stable or 1-2 lb per week loss if overweight"
+            },
+            {
+              "parameter": "Dietary adherence",
+              "method": "food diary",
+              "frequency": "Daily for first month, then weekly",
+              "targetRange": "80% adherence to DASH principles"
+            }
+          ],
+          "expectedOutcomes": [
+            {
+              "outcome": "Systolic blood pressure reduction of 8-14 mmHg",
+              "timeframe": "8-12 weeks",
+              "likelihood": "high",
+              "measurability": "Weekly BP measurements"
+            },
+            {
+              "outcome": "Improved lipid profile",
+              "timeframe": "12-16 weeks",
+              "likelihood": "moderate",
+              "measurability": "Lipid panel every 3 months"
+            },
+            {
+              "outcome": "Weight reduction if overweight",
+              "timeframe": "12-24 weeks",
+              "likelihood": "moderate",
+              "measurability": "Weekly weight measurements"
+            }
+          ],
+          "resources": [
+            {
+              "type": "app",
+              "name": "DASH Diet App",
+              "description": "Meal planning and tracking app for DASH diet",
+              "cost": "free"
+            },
+            {
+              "type": "website",
+              "name": "NHLBI DASH Diet Guide",
+              "description": "National Heart, Lung, and Blood Institute official DASH guide",
+              "url": "https://www.nhlbi.nih.gov/health/dash-diet",
+              "cost": "free"
+            },
+            {
+              "type": "book",
+              "name": "The DASH Diet Action Plan",
+              "description": "Comprehensive guide with meal plans and recipes",
+              "cost": "low_cost"
+            }
+          ],
+          "barriers": [
+            {
+              "barrier": "Cost of fresh produce",
+              "solutions": [
+                "Shop seasonal fruits and vegetables",
+                "Consider frozen alternatives",
+                "Look for sales and use coupons"
+              ],
+              "likelihood": "moderate"
+            },
+            {
+              "barrier": "Time for meal preparation",
+              "solutions": [
+                "Batch cooking on weekends",
+                "Use slow cooker or pressure cooker",
+                "Prepare vegetables in advance"
+              ],
+              "likelihood": "high"
+            },
+            {
+              "barrier": "Family resistance to dietary changes",
+              "solutions": [
+                "Gradual implementation",
+                "Involve family in meal planning",
+                "Focus on tasty, familiar recipes"
+              ],
+              "likelihood": "moderate"
+            }
+          ]
+        }
+      ],
+      "protocolSteps": [
+        {
+          "step": 1,
+          "phase": "initiation",
+          "title": "Baseline Assessment and Treatment Initiation",
+          "description": "Comprehensive cardiovascular assessment and initiation of ACE inhibitor therapy",
+          "duration": "Week 1",
+          "prerequisites": [
+            "Blood pressure confirmation on multiple occasions",
+            "Basic metabolic panel",
+            "ECG"
+          ],
+          "actions": [
+            {
+              "action": "Start lisinopril 10mg once daily",
+              "timing": "Morning",
+              "provider": "physician"
+            },
+            {
+              "action": "Provide patient education on hypertension and treatment",
+              "timing": "Initial visit",
+              "provider": "nurse"
+            },
+            {
+              "action": "Schedule follow-up in 2 weeks",
+              "timing": "Before leaving clinic",
+              "provider": "nurse"
+            }
+          ],
+          "outcomes": [
+            {
+              "expectedOutcome": "Patient tolerates initial dose without adverse effects",
+              "criteria": "No cough, dizziness, or angioedema",
+              "nextStep": "Continue to monitoring phase"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "phase": "monitoring",
+          "title": "Early Monitoring and Dose Optimization",
+          "description": "Monitor for adverse effects and optimize dosing for blood pressure control",
+          "duration": "Weeks 2-8",
+          "prerequisites": [
+            "Patient compliance with initial therapy",
+            "No serious adverse effects"
+          ],
+          "actions": [
+            {
+              "action": "Check blood pressure, heart rate",
+              "timing": "Each visit",
+              "provider": "nurse"
+            },
+            {
+              "action": "Review medication adherence and side effects",
+              "timing": "Each visit",
+              "provider": "physician"
+            },
+            {
+              "action": "Check serum creatinine and potassium",
+              "timing": "2 weeks after initiation",
+              "provider": "physician"
+            }
+          ],
+          "outcomes": [
+            {
+              "expectedOutcome": "Blood pressure goal achieved (<140/90 mmHg)",
+              "criteria": "Average of 2-3 readings at goal",
+              "nextStep": "Continue to maintenance phase"
+            },
+            {
+              "expectedOutcome": "Blood pressure not at goal but tolerated",
+              "criteria": "BP >140/90 mmHg, no adverse effects",
+              "nextStep": "Increase dose or add second agent"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "phase": "maintenance",
+          "title": "Long-term Management",
+          "description": "Ongoing monitoring and cardiovascular risk reduction",
+          "duration": "Ongoing",
+          "actions": [
+            {
+              "action": "Monitor blood pressure every 3-6 months",
+              "timing": "Regular intervals",
+              "provider": "physician"
+            },
+            {
+              "action": "Annual cardiovascular risk assessment",
+              "timing": "Yearly",
+              "provider": "physician"
+            },
+            {
+              "action": "Lifestyle counseling reinforcement",
+              "timing": "Each visit",
+              "provider": "physician"
+            }
+          ],
+          "outcomes": [
+            {
+              "expectedOutcome": "Sustained blood pressure control",
+              "criteria": "BP consistently <140/90 mmHg",
+              "nextStep": "Continue current regimen"
+            }
+          ]
+        }
+      ],
+      "monitoringPlan": [
+        {
+          "parameter": "Blood pressure",
+          "method": "clinical_assessment",
+          "frequency": "Weekly for 4 weeks, then monthly for 3 months, then every 3-6 months",
+          "targetValues": {
+            "normal": "<120/80 mmHg",
+            "therapeutic": "<140/90 mmHg",
+            "concerning": "140-159/90-99 mmHg",
+            "critical": "≥160/100 mmHg"
+          },
+          "actions": [
+            {
+              "trigger": "BP ≥160/100 mmHg on 2 occasions",
+              "action": "Increase dose or add second antihypertensive",
+              "urgency": "prompt"
+            },
+            {
+              "trigger": "BP ≥180/120 mmHg",
+              "action": "Consider hypertensive emergency, immediate evaluation",
+              "urgency": "immediate"
+            }
+          ],
+          "duration": "Lifelong",
+          "provider": "healthcare_provider"
+        },
+        {
+          "parameter": "Serum creatinine",
+          "method": "laboratory",
+          "frequency": "Baseline, 2 weeks, then every 6-12 months",
+          "targetValues": {
+            "normal": "<1.2 mg/dL",
+            "therapeutic": "<1.5 mg/dL or <30% increase from baseline",
+            "concerning": "1.5-2.0 mg/dL or 30-50% increase",
+            "critical": ">2.0 mg/dL or >50% increase"
+          },
+          "actions": [
+            {
+              "trigger": ">30% increase from baseline",
+              "action": "Reduce dose or discontinue, rule out dehydration",
+              "urgency": "prompt"
+            }
+          ],
+          "provider": "healthcare_provider"
+        }
+      ],
+      "successCriteria": [
+        {
+          "criterion": "Blood pressure control",
+          "measurement": "Average blood pressure <140/90 mmHg",
+          "timeframe": "3 months",
+          "target": "≥80% of readings at goal"
+        },
+        {
+          "criterion": "Absence of cardiovascular events",
+          "measurement": "No myocardial infarction, stroke, or heart failure hospitalization",
+          "timeframe": "12 months",
+          "target": "Zero events"
+        },
+        {
+          "criterion": "Treatment tolerance",
+          "measurement": "Continuation of therapy without significant adverse effects",
+          "timeframe": "6 months",
+          "target": "≥90% medication adherence"
+        }
+      ],
+      "alternatives": [
+        {
+          "treatmentId": "T_PHA_CAR_002",
+          "name": "ARB-based Antihypertensive Therapy",
+          "reason": "ACE inhibitor intolerance (cough)",
+          "advantages": [
+            "Lower incidence of cough",
+            "Similar cardiovascular benefits",
+            "Better tolerability profile"
+          ],
+          "disadvantages": [
+            "Slightly higher cost",
+            "Less extensive outcome data"
+          ],
+          "switchingCriteria": "Persistent dry cough with ACE inhibitor"
+        },
+        {
+          "name": "Calcium Channel Blocker Therapy",
+          "reason": "Contraindication to ACE inhibitor",
+          "advantages": [
+            "Effective in elderly patients",
+            "Good for isolated systolic hypertension",
+            "Fewer metabolic effects"
+          ],
+          "disadvantages": [
+            "Ankle edema",
+            "Potential for gingival hyperplasia"
+          ],
+          "switchingCriteria": "ACE inhibitor contraindicated or not tolerated"
+        }
+      ],
+      "contraindications": [
+        {
+          "type": "absolute",
+          "condition": "Pregnancy or planning pregnancy",
+          "description": "ACE inhibitors are teratogenic and can cause fetal renal dysfunction",
+          "alternative": "Methyldopa or nifedipine XL"
+        },
+        {
+          "type": "absolute",
+          "condition": "History of angioedema with ACE inhibitors or ARBs",
+          "description": "Risk of life-threatening angioedema recurrence",
+          "alternative": "Calcium channel blockers or thiazide diuretics"
+        },
+        {
+          "type": "relative",
+          "condition": "Bilateral renal artery stenosis",
+          "description": "Risk of acute kidney injury",
+          "alternative": "Calcium channel blockers"
+        },
+        {
+          "type": "relative",
+          "condition": "Serum potassium >5.0 mEq/L",
+          "description": "Risk of hyperkalemia",
+          "alternative": "Thiazide diuretics or calcium channel blockers"
+        }
+      ],
+      "warnings": [
+        {
+          "warning": "Monitor for angioedema, especially in first month of therapy",
+          "severity": "critical",
+          "population": "All patients, higher risk in African Americans",
+          "action": "Discontinue immediately if angioedema occurs, provide emergency care"
+        },
+        {
+          "warning": "Risk of acute kidney injury in volume-depleted patients",
+          "severity": "warning",
+          "population": "Elderly, patients on diuretics",
+          "action": "Ensure adequate hydration, monitor creatinine closely"
+        },
+        {
+          "warning": "Hyperkalemia risk, especially with diabetes or kidney disease",
+          "severity": "caution",
+          "population": "Diabetics, CKD patients",
+          "action": "Monitor potassium levels, avoid potassium supplements"
+        }
+      ],
+      "evidenceBase": {
+        "qualityOfEvidence": "high",
+        "strengthOfRecommendation": "strong_for",
+        "guidelines": [
+          {
+            "organization": "American College of Cardiology/American Heart Association",
+            "guideline": "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults",
+            "year": 2017,
+            "url": "https://www.ahajournals.org/doi/10.1161/HYP.0000000000000065"
+          },
+          {
+            "organization": "European Society of Cardiology",
+            "guideline": "2018 ESC/ESH Guidelines for the management of arterial hypertension",
+            "year": 2018
+          }
+        ],
+        "keyStudies": [
+          {
+            "title": "The ALLHAT Officers and Coordinators for the ALLHAT Collaborative Research Group",
+            "authors": ["ALLHAT Collaborative Research Group"],
+            "journal": "JAMA",
+            "year": 2002,
+            "pmid": "12479763",
+            "studyType": "rct"
+          },
+          {
+            "title": "Effects of ACE inhibitors, calcium antagonists, and other blood-pressure-lowering drugs",
+            "authors": ["Blood Pressure Lowering Treatment Trialists' Collaboration"],
+            "journal": "Lancet",
+            "year": 2000,
+            "pmid": "11150360",
+            "studyType": "meta_analysis"
+          }
+        ]
+      },
+      "outcomes": {
+        "efficacy": {
+          "primaryEndpoint": "Blood pressure reduction to <140/90 mmHg",
+          "secondaryEndpoints": [
+            "Cardiovascular event reduction",
+            "All-cause mortality reduction",
+            "Quality of life improvement"
+          ],
+          "responseRate": 75,
+          "timeToResponse": "2-4 weeks for blood pressure reduction"
+        },
+        "safety": {
+          "commonSideEffects": [
+            {
+              "effect": "Dry cough",
+              "frequency": 15
+            },
+            {
+              "effect": "Hyperkalemia",
+              "frequency": 5
+            },
+            {
+              "effect": "Dizziness",
+              "frequency": 8
+            }
+          ],
+          "seriousAdverseEvents": [
+            {
+              "event": "Angioedema",
+              "frequency": 0.1
+            },
+            {
+              "event": "Acute kidney injury",
+              "frequency": 1
+            }
+          ],
+          "mortalityRate": 0.01
+        },
+        "qualityOfLife": {
+          "improvement": "moderate",
+          "domains": [
+            {
+              "domain": "physical_functioning",
+              "impact": "positive"
+            },
+            {
+              "domain": "social_functioning",
+              "impact": "positive"
+            },
+            {
+              "domain": "mental_health",
+              "impact": "neutral"
+            }
+          ]
+        }
+      },
+      "cost": {
+        "directCosts": {
+          "medication": 186.00,
+          "procedures": 0,
+          "hospitalization": 0,
+          "monitoring": 150.00
+        },
+        "indirectCosts": {
+          "lostProductivity": 0,
+          "caregiverTime": 0
+        },
+        "costEffectiveness": {
+          "qaly": 0.15,
+          "costPerQaly": 2240,
+          "comparison": "Highly cost-effective compared to no treatment"
+        },
+        "currency": "USD"
+      },
+      "usage": {
+        "totalPrescribed": 0,
+        "successfulOutcomes": 0,
+        "adverseEvents": 0,
+        "patientSatisfaction": {
+          "average": 0,
+          "responses": 0
+        },
+        "lastPrescribed": null
+      },
+      "aiRecommendation": {
+        "confidence": 95,
+        "reasoning": "Strong evidence base from multiple RCTs and meta-analyses showing cardiovascular benefit. First-line recommendation in major guidelines. Excellent cost-effectiveness profile.",
+        "alternativesConsidered": [
+          {
+            "treatment": "ARB therapy",
+            "reason": "Similar efficacy but reserved for ACE inhibitor intolerance"
+          },
+          {
+            "treatment": "Calcium channel blocker",
+            "reason": "Alternative first-line option, especially in elderly or African American patients"
+          }
+        ],
+        "riskBenefitRatio": "very_favorable",
+        "personalizedFactors": [
+          {
+            "factor": "Age",
+            "impact": "Elderly patients may need lower starting doses and more frequent monitoring"
+          },
+          {
+            "factor": "Ethnicity",
+            "impact": "African American patients may have better response to combination with thiazide diuretic"
+          },
+          {
+            "factor": "Comorbidities",
+            "impact": "Diabetes and heart failure are additional indications strengthening recommendation"
+          }
+        ]
+      },
+      "tags": ["hypertension", "cardiovascular", "first-line", "evidence-based"],
+      "status": "published",
+      "version": "1.0",
+      "isActive": true,
+      "createdBy": "Clinical Guidelines Committee",
+      "lastModifiedBy": "Dr. Sarah Johnson, MD",
+      "lastReviewDate": "2024-01-10",
+      "nextReviewDate": "2025-01-10",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "treatmentId": "T_PHA_END_001",
+      "name": "Metformin Monotherapy for Type 2 Diabetes",
+      "description": "First-line pharmacological treatment for Type 2 diabetes mellitus using metformin to improve glycemic control and reduce cardiovascular risk.",
+      "type": "pharmacological",
+      "category": "chronic_management",
+      "conditions": [
+        {
+          "condition": "Type 2 Diabetes Mellitus",
+          "icd10Code": "E11",
+          "severity": "any",
+          "primaryIndication": true
+        }
+      ],
+      "targetPopulation": {
+        "ageGroups": ["adult", "elderly"],
+        "gender": ["all"],
+        "comorbidities": [
+          {
+            "condition": "chronic kidney disease",
+            "impact": "modify_dose"
+          },
+          {
+            "condition": "heart failure",
+            "impact": "monitor_closely"
+          }
+        ],
+        "specialPopulations": [
+          {
+            "population": "renal_impairment",
+            "recommendation": "Avoid if eGFR <30 mL/min/1.73m², reduce dose if eGFR 30-45"
+          }
+        ]
+      },
+      "medications": [
+        {
+          "medicationId": "MED_METFORMIN_001",
+          "name": {
+            "generic": "metformin",
+            "brand": ["Glucophage", "Fortamet", "Glumetza"],
+            "international": [
+              {
+                "name": "Metformin",
+                "country": "International"
+              }
+            ]
+          },
+          "category": "antidiabetic",
+          "classification": {
+            "atcCode": "A10BA02",
+            "therapeuticClass": "Biguanide",
+            "pharmacologicalClass": "Antihyperglycemic Agent"
+          },
+          "dosage": {
+            "strength": "500",
+            "unit": "mg",
+            "form": "tablet",
+            "route": "oral"
+          },
+          "frequency": {
+            "timesPerDay": 2,
+            "interval": "twice_daily",
+            "specificTimes": ["08:00", "20:00"],
+            "withFood": "required"
+          },
+          "duration": {
+            "type": "chronic",
+            "value": null,
+            "unit": null
+          },
+          "indications": [
+            {
+              "condition": "Type 2 Diabetes Mellitus",
+              "severity": "any",
+              "lineOfTherapy": "first_line",
+              "evidenceLevel": "established"
+            }
+          ],
+          "contraindications": [
+            {
+              "type": "absolute",
+              "condition": "Severe renal impairment (eGFR <30)",
+              "description": "Risk of lactic acidosis due to drug accumulation",
+              "severity": "life_threatening"
+            },
+            {
+              "type": "absolute",
+              "condition": "Metabolic acidosis",
+              "description": "Risk of worsening lactic acidosis",
+              "severity": "life_threatening"
+            },
+            {
+              "type": "relative",
+              "condition": "Heart failure requiring pharmacologic treatment",
+              "description": "Increased risk of lactic acidosis",
+              "severity": "severe"
+            }
+          ],
+          "sideEffects": [
+            {
+              "effect": "Gastrointestinal upset",
+              "frequency": "very_common",
+              "severity": "mild",
+              "system": "gastrointestinal",
+              "onset": "early",
+              "reversibility": "reversible"
+            },
+            {
+              "effect": "Diarrhea",
+              "frequency": "common",
+              "severity": "mild",
+              "system": "gastrointestinal",
+              "onset": "early",
+              "reversibility": "reversible"
+            },
+            {
+              "effect": "Lactic acidosis",
+              "frequency": "very_rare",
+              "severity": "life_threatening",
+              "system": "metabolic",
+              "onset": "variable",
+              "reversibility": "reversible"
+            },
+            {
+              "effect": "Vitamin B12 deficiency",
+              "frequency": "uncommon",
+              "severity": "moderate",
+              "system": "hematological",
+              "onset": "late",
+              "reversibility": "reversible"
+            }
+          ],
+          "monitoring": [
+            {
+              "parameter": "HbA1c",
+              "frequency": "Every 3 months until stable, then every 6 months",
+              "normalRange": "<7.0% for most adults",
+              "actionRequired": "Intensify therapy if not at goal",
+              "priority": "critical"
+            },
+            {
+              "parameter": "eGFR",
+              "frequency": "At least annually, more frequently if at risk",
+              "normalRange": ">60 mL/min/1.73m²",
+              "actionRequired": "Adjust dose if 30-45, discontinue if <30",
+              "priority": "critical"
+            },
+            {
+              "parameter": "Vitamin B12",
+              "frequency": "Annually",
+              "normalRange": ">300 pg/mL",
+              "actionRequired": "Supplement if deficient",
+              "priority": "routine"
+            }
+          ],
+          "cost": {
+            "averagePrice": 12.00,
+            "currency": "USD",
+            "priceRange": {
+              "min": 8.00,
+              "max": 20.00
+            },
+            "insuranceCovered": true
+          }
+        }
+      ],
+      "lifestyleInterventions": [
+        {
+          "interventionId": "LI_DIABETES_EDUCATION_001",
+          "name": "Diabetes Self-Management Education",
+          "category": "education",
+          "type": "educational",
+          "description": "Comprehensive diabetes education program covering self-monitoring, nutrition, exercise, and complication prevention.",
+          "goals": [
+            {
+              "goal": "Achieve HbA1c <7% (individualized based on patient factors)",
+              "measurable": "Laboratory HbA1c every 3 months",
+              "timeframe": "6 months",
+              "priority": "primary"
+            },
+            {
+              "goal": "Master blood glucose self-monitoring technique",
+              "measurable": "Demonstrate proper technique and record keeping",
+              "timeframe": "4 weeks",
+              "priority": "primary"
+            }
+          ],
+          "instructions": [
+            {
+              "step": 1,
+              "instruction": "Learn proper blood glucose monitoring technique",
+              "importance": "essential",
+              "frequency": "as_directed"
+            },
+            {
+              "step": 2,
+              "instruction": "Understand carbohydrate counting and portion control",
+              "importance": "essential",
+              "frequency": "daily"
+            },
+            {
+              "step": 3,
+              "instruction": "Recognize signs and symptoms of hypo/hyperglycemia",
+              "importance": "critical",
+              "frequency": "ongoing"
+            }
+          ]
+        }
+      ],
+      "evidenceBase": {
+        "qualityOfEvidence": "high",
+        "strengthOfRecommendation": "strong_for",
+        "guidelines": [
+          {
+            "organization": "American Diabetes Association",
+            "guideline": "Standards of Medical Care in Diabetes",
+            "year": 2024
+          }
+        ]
+      },
+      "status": "published",
+      "version": "1.0",
+      "isActive": true,
+      "createdBy": "Endocrinology Department",
+      "tags": ["diabetes", "metformin", "first-line", "glycemic-control"]
+    },
+    {
+      "treatmentId": "T_LIF_MEN_001", 
+      "name": "Cognitive Behavioral Therapy for Depression",
+      "description": "Evidence-based psychotherapy approach for major depressive disorder focusing on identifying and changing negative thought patterns and behaviors.",
+      "type": "lifestyle",
+      "category": "chronic_management",
+      "conditions": [
+        {
+          "condition": "Major Depressive Disorder",
+          "icd10Code": "F32",
+          "severity": "mild",
+          "primaryIndication": true
+        },
+        {
+          "condition": "Major Depressive Disorder", 
+          "icd10Code": "F32",
+          "severity": "moderate",
+          "primaryIndication": true
+        }
+      ],
+      "targetPopulation": {
+        "ageGroups": ["adolescent", "adult", "elderly"],
+        "gender": ["all"]
+      },
+      "lifestyleInterventions": [
+        {
+          "interventionId": "LI_CBT_DEPRESSION_001",
+          "name": "Structured Cognitive Behavioral Therapy",
+          "category": "mental_health",
+          "type": "psychological",
+          "description": "12-16 week structured CBT program focusing on cognitive restructuring, behavioral activation, and relapse prevention.",
+          "goals": [
+            {
+              "goal": "Achieve 50% reduction in PHQ-9 score",
+              "measurable": "PHQ-9 questionnaire",
+              "timeframe": "12-16 weeks", 
+              "priority": "primary"
+            },
+            {
+              "goal": "Develop coping skills for managing depressive symptoms",
+              "measurable": "Coping skills assessment",
+              "timeframe": "8 weeks",
+              "priority": "primary"
+            }
+          ],
+          "instructions": [
+            {
+              "step": 1,
+              "instruction": "Attend weekly 50-minute therapy sessions",
+              "importance": "essential",
+              "frequency": "weekly"
+            },
+            {
+              "step": 2,
+              "instruction": "Complete daily mood and activity monitoring",
+              "importance": "important", 
+              "frequency": "daily"
+            },
+            {
+              "step": 3,
+              "instruction": "Practice cognitive restructuring techniques",
+              "importance": "essential",
+              "frequency": "daily"
+            }
+          ]
+        }
+      ],
+      "evidenceBase": {
+        "qualityOfEvidence": "high",
+        "strengthOfRecommendation": "strong_for"
+      },
+      "status": "published",
+      "version": "1.0",
+      "isActive": true,
+      "tags": ["depression", "cbt", "psychotherapy", "mental-health"]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2024-01-15",
+    "source": "Healthcare AI Platform - Treatment Database", 
+    "totalTreatments": 3,
+    "typeDistribution": {
+      "pharmacological": 2,
+      "lifestyle": 1,
+      "surgical": 0,
+      "combination": 0
+    },
+    "categoryDistribution": {
+      "chronic_management": 3,
+      "acute_care": 0,
+      "preventive_care": 0,
+      "emergency_care": 0
+    },
+    "conditionCoverage": {
+      "cardiovascular": 1,
+      "endocrine": 1, 
+      "psychiatric": 1
+    },
+    "evidenceQuality": {
+      "high": 3,
+      "moderate": 0,
+      "low": 0
+    },
+    "guidelineCompliance": {
+      "acc_aha": 1,
+      "ada": 1,
+      "apa": 1
+    },
+    "references": [
+      {
+        "title": "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults",
+        "publisher": "American College of Cardiology/American Heart Association",
+        "year": 2017,
+        "doi": "10.1161/HYP.0000000000000065"
+      },
+      {
+        "title": "Standards of Medical Care in Diabetes—2024",
+        "publisher": "American Diabetes Association",
+        "year": 2024,
+        "journal": "Diabetes Care"
+      },
+      {
+        "title": "Practice Guideline for the Treatment of Patients With Major Depressive Disorder",
+        "publisher": "American Psychiatric Association",
+        "edition": "3rd Edition",
+        "year": 2010
+      },
+      {
+        "title": "Cochrane Database of Systematic Reviews",
+        "publisher": "Cochrane Library",
+        "year": "2024",
+        "focus": "Evidence-based treatment reviews"
+      }
+    ],
+    "dataQuality": {
+      "completeness": 98,
+      "accuracy": 99,
+      "currentness": 100,
+      "clinicalRelevance": 97
+    },
+    "updateSchedule": {
+      "frequency": "Quarterly",
+      "lastMajorUpdate": "2024-01-01",
+      "nextScheduledUpdate": "2024-04-01",
+      "emergencyUpdates": "As needed for safety alerts"
+    },
+    "validationProcess": {
+      "clinicalReview": "Board-certified specialists in relevant fields",
+      "evidenceGrading": "GRADE methodology",
+      "guidelineAlignment": "Major professional society guidelines",
+      "pharmacyReview": "Licensed pharmacists for drug information accuracy"
+    },
+    "complianceStandards": [
+      "FDA Drug Labeling",
+      "Clinical Practice Guidelines",
+      "Evidence-Based Medicine Standards",
+      "HIPAA Privacy Requirements",
+      "Joint Commission Standards"
+    ],
+    "aiOptimization": {
+      "structuredData": "Optimized for machine learning algorithms",
+      "semanticTags": "Enhanced with medical ontology terms",
+      "decisionSupport": "Configured for clinical decision support systems",
+      "riskPrediction": "Includes quantitative risk assessment data"
+    },
+    "usageAnalytics": {
+      "mostPrescribedTreatments": [
+        "Antihypertensive Therapy with ACE Inhibitors",
+        "Metformin Monotherapy for Type 2 Diabetes"
+      ],
+      "highestSuccessRates": [
+        "Metformin Monotherapy for Type 2 Diabetes",
+        "Cognitive Behavioral Therapy for Depression"
+      ],
+      "commonAlternatives": {
+        "ACE Inhibitors": ["ARB therapy", "Calcium Channel Blockers"],
+        "Metformin": ["SGLT-2 Inhibitors", "GLP-1 Agonists"],
+        "CBT": ["SSRI Therapy", "Interpersonal Therapy"]
+      }
+    },
+    "safeguards": {
+      "contraindicationChecking": "Automated screening for absolute contraindications",
+      "drugInteractionScanning": "Integration with drug interaction database",
+      "allergyScreening": "Cross-reference with patient allergy profiles",
+      "ageAppropriateness": "Pediatric and geriatric dosing considerations"
+    },
+    "disclaimer": "This treatment database is for clinical decision support and educational purposes only. All treatment decisions should involve clinical judgment and consideration of individual patient factors. Always consult current prescribing information and clinical guidelines.",
+    "legalNotice": "Treatment protocols are based on current evidence and guidelines at time of publication. Healthcare providers are responsible for staying current with evolving standards of care and regulatory updates."
+  },
+  "treatmentProtocols": {
+    "hypertension": {
+      "riskStratification": {
+        "low": {
+          "criteria": "BP 130-139/80-89, no CVD risk factors",
+          "treatment": "Lifestyle modification alone",
+          "followUp": "3-6 months"
+        },
+        "moderate": {
+          "criteria": "BP 140-159/90-99, or high-risk features",
+          "treatment": "Lifestyle + single agent",
+          "followUp": "1 month"
+        },
+        "high": {
+          "criteria": "BP ≥160/100, or diabetes/CKD",
+          "treatment": "Lifestyle + combination therapy",
+          "followUp": "2 weeks"
+        },
+        "crisis": {
+          "criteria": "BP ≥180/120 with symptoms",
+          "treatment": "Immediate intervention",
+          "followUp": "Immediate"
+        }
+      },
+      "treatmentAlgorithm": {
+        "step1": "ACE inhibitor or ARB",
+        "step2": "Add thiazide diuretic or calcium channel blocker",
+        "step3": "Triple therapy (ACE/ARB + diuretic + CCB)",
+        "step4": "Add aldosterone antagonist or beta-blocker",
+        "resistant": "Refer to hypertension specialist"
+      }
+    },
+    "diabetes": {
+      "glycemicTargets": {
+        "standard": "HbA1c <7.0%",
+        "stringent": "HbA1c <6.5% (if low hypoglycemia risk)",
+        "relaxed": "HbA1c <8.0% (elderly, comorbidities, limited life expectancy)"
+      },
+      "treatmentAlgorithm": {
+        "step1": "Metformin + lifestyle",
+        "step2": "Add GLP-1 agonist, SGLT-2 inhibitor, or insulin",
+        "step3": "Triple therapy or insulin intensification",
+        "step4": "Complex insulin regimen"
+      },
+      "cardiovascularRisk": {
+        "high": {
+          "criteria": "Established CVD or high-risk factors",
+          "preferredAgents": ["GLP-1 agonists", "SGLT-2 inhibitors with CV benefit"]
+        },
+        "moderate": {
+          "criteria": "Multiple risk factors",
+          "preferredAgents": ["Any second-line agent based on patient factors"]
+        }
+      }
+    },
+    "depression": {
+      "severityGradedTreatment": {
+        "mild": {
+          "firstLine": "Psychotherapy (CBT, IPT) or watchful waiting",
+          "alternative": "Low-dose SSRI if psychotherapy unavailable"
+        },
+        "moderate": {
+          "firstLine": "Psychotherapy and/or antidepressant",
+          "combination": "CBT + SSRI for faster response"
+        },
+        "severe": {
+          "firstLine": "Antidepressant + psychotherapy",
+          "alternative": "Inpatient treatment if safety concerns"
+        },
+        "psychotic": {
+          "firstLine": "Antidepressant + antipsychotic",
+          "alternative": "ECT for treatment-resistant cases"
+        }
+      },
+      "suicideRiskAssessment": {
+        "low": "Outpatient treatment with regular monitoring",
+        "moderate": "Intensive outpatient or partial hospitalization",
+        "high": "Inpatient psychiatric hospitalization"
+      }
+    }
+  },
+  "treatmentOutcomes": {
+    "effectivenessMetrics": {
+      "hypertension": {
+        "primaryEndpoint": "BP control <140/90 mmHg",
+        "successRate": "75-85%",
+        "timeToEffect": "2-4 weeks",
+        "cardiovascularRiskReduction": "20-30%"
+      },
+      "diabetes": {
+        "primaryEndpoint": "HbA1c reduction ≥1%",
+        "successRate": "70-80%",
+        "timeToEffect": "3 months",
+        "cardiovascularRiskReduction": "10-15%"
+      },
+      "depression": {
+        "primaryEndpoint": "50% reduction in PHQ-9 score",
+        "successRate": "60-70%",
+        "timeToEffect": "6-8 weeks",
+        "remissionRate": "40-50%"
+      }
+    },
+    "safetyProfile": {
+      "hypertension": {
+        "commonAEs": ["Cough (ACE inhibitors)", "Ankle edema (CCBs)", "Electrolyte changes (diuretics)"],
+        "seriousAEs": ["Angioedema", "Acute kidney injury"],
+        "discontinuationRate": "10-15%"
+      },
+      "diabetes": {
+        "commonAEs": ["GI upset (metformin)", "Hypoglycemia (sulfonylureas)", "Weight gain (insulin)"],
+        "seriousAEs": ["Lactic acidosis", "Severe hypoglycemia"],
+        "discontinuationRate": "20-25%"
+      },
+      "depression": {
+        "commonAEs": ["Nausea (SSRIs)", "Sexual dysfunction", "Sleep disturbance"],
+        "seriousAEs": ["Suicidal ideation (young adults)", "Serotonin syndrome"],
+        "discontinuationRate": "30-40%"
+      }
+    }
+  },
+  "qualityMetrics": {
+    "adherenceRates": {
+      "antihypertensives": 0.65,
+      "antidiabetics": 0.70,
+      "antidepressants": 0.55
+    },
+    "patientSatisfaction": {
+      "overall": 4.2,
+      "effectiveness": 4.0,
+      "tolerability": 3.8,
+      "convenience": 4.1
+    },
+    "clinicalOutcomes": {
+      "hospitalizationReduction": 0.25,
+      "emergencyVisitReduction": 0.30,
+      "qualityOfLifeImprovement": 0.40
+    }
+  },
+  "economicData": {
+    "costEffectiveness": {
+      "hypertensionTreatment": {
+        "costPerQALY": 2240,
+        "interpretation": "Highly cost-effective"
+      },
+      "diabetesTreatment": {
+        "costPerQALY": 3800,
+        "interpretation": "Cost-effective"
+      },
+      "depressionTreatment": {
+        "costPerQALY": 4200,
+        "interpretation": "Cost-effective"
+      }
+    },
+    "budgetImpact": {
+      "averageTreatmentCost": {
+        "hypertension": 1200,
+        "diabetes": 2400,
+        "depression": 1800
+      },
+      "preventedCosts": {
+        "hypertension": 8500,
+        "diabetes": 12000,
+        "depression": 6200
+      }
+    }
+  },
+  "patientEducation": {
+    "hypertension": {
+      "keyMessages": [
+        "Blood pressure monitoring is essential",
+        "Medication adherence prevents complications",
+        "Lifestyle changes enhance treatment effectiveness",
+        "Regular follow-up is important"
+      ],
+      "warningSigns": [
+        "Severe headache",
+        "Vision changes", 
+        "Chest pain",
+        "Shortness of breath"
+      ]
+    },
+    "diabetes": {
+      "keyMessages": [
+        "Blood sugar monitoring helps track progress",
+        "Carbohydrate counting improves control",
+        "Regular eye and foot exams prevent complications",
+        "Physical activity is medicine"
+      ],
+      "warningSigns": [
+        "Severe hypoglycemia",
+        "Persistent hyperglycemia",
+        "Diabetic ketoacidosis symptoms",
+        "Foot wounds or infections"
+      ]
+    },
+    "depression": {
+      "keyMessages": [
+        "Treatment takes time to work",
+        "Side effects often improve",
+        "Therapy enhances medication effectiveness",
+        "Recovery is possible"
+      ],
+      "warningSigns": [
+        "Suicidal thoughts",
+        "Worsening depression",
+        "Severe anxiety",
+        "Substance abuse"
+      ]
+    }
+  },
+  "specialPopulations": {
+    "pediatric": {
+      "hypertension": {
+        "prevalence": "3.5%",
+        "firstLine": "Lifestyle modification",
+        "pharmacotherapy": "ACE inhibitors (age >6) or ARBs"
+      },
+      "diabetes": {
+        "type1": "Insulin therapy required",
+        "type2": "Increasing prevalence, lifestyle + metformin"
+      },
+      "depression": {
+        "considerations": "Higher suicide risk with antidepressants",
+        "firstLine": "Psychotherapy, family therapy"
+      }
+    },
+    "geriatric": {
+      "hypertension": {
+        "target": "<150/90 mmHg if age ≥80",
+        "considerations": "Start low, go slow, monitor for falls"
+      },
+      "diabetes": {
+        "target": "HbA1c <8% if frail or limited life expectancy",
+        "considerations": "Avoid hypoglycemia, simplify regimens"
+      },
+      "depression": {
+        "considerations": "Higher medical comorbidity, drug interactions",
+        "preferred": "SSRIs with fewer anticholinergic effects"
+      }
+    },
+    "pregnancy": {
+      "hypertension": {
+        "safe": "Methyldopa, nifedipine XL, labetalol",
+        "avoid": "ACE inhibitors, ARBs"
+      },
+      "diabetes": {
+        "gestational": "Insulin preferred over oral agents",
+        "preexisting": "Tight glycemic control, frequent monitoring"
+      },
+      "depression": {
+        "considerations": "Weigh risks/benefits carefully",
+        "preferred": "Sertraline, fluoxetine (lower teratogenic risk)"
+      }
+    }
+  },
+  "emergencyProtocols": {
+    "hypertensiveCrisis": {
+      "definition": "BP ≥180/120 mmHg with end-organ damage",
+      "immediateActions": [
+        "IV access",
+        "Continuous BP monitoring", 
+        "Neurological assessment",
+        "ECG and chest X-ray"
+      ],
+      "treatment": "Reduce BP by 10-20% in first hour, then gradually to <160/100",
+      "avoid": "Immediate-release nifedipine (risk of stroke)"
+    },
+    "diabeticKetoacidosis": {
+      "definition": "Glucose >250, ketones present, pH <7.3",
+      "immediateActions": [
+        "IV fluids (normal saline)",
+        "Insulin infusion", 
+        "Electrolyte monitoring",
+        "Identify precipitating cause"
+      ],
+      "monitoring": "Glucose, ketones, electrolytes every 2-4 hours"
+    },
+    "suicidalIdeation": {
+      "assessment": "Columbia Suicide Severity Rating Scale",
+      "immediateActions": [
+        "Safety assessment",
+        "Remove means of self-harm",
+        "Constant supervision if high risk",
+        "Psychiatric consultation"
+      ],
+      "disposition": "Inpatient if imminent risk, intensive outpatient if lower risk"
+    }
+  }
+}

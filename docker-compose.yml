@@ -1,0 +1,206 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # Main application
+  healthcare-api:
+    build:
+      context: .
+      target: production
+    container_name: healthcare-api
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongodb:27017/healthcare_ai
+      - REDIS_URL=redis://redis:6379
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+    volumes:
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+      - healthcare_data:/app/data
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - healthcare_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Frontend (React)
+  healthcare-frontend:
+    build:
+      context: .
+      target: development
+      dockerfile: Dockerfile.frontend
+    container_name: healthcare-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+      - REACT_APP_WEBSOCKET_URL=ws://localhost:5000
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+    depends_on:
+      - healthcare-api
+    networks:
+      - healthcare_network
+
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: healthcare-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_ROOT_PASSWORD}
+      - MONGO_INITDB_DATABASE=healthcare_ai
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongodb/init:/docker-entrypoint-initdb.d
+      - ./mongodb/config:/etc/mongo
+    networks:
+      - healthcare_network
+    command: mongod --config /etc/mongo/mongod.conf
+
+  # Redis Cache
+  redis:
+    build:
+      context: .
+      target: cache
+    container_name: healthcare-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./redis/redis-healthcare.conf:/usr/local/etc/redis/redis.conf
+    networks:
+      - healthcare_network
+    sysctls:
+      - net.core.somaxconn=65535
+
+  # Load Balancer (Nginx)
+  load-balancer:
+    build:
+      context: .
+      target: loadbalancer
+    container_name: healthcare-lb
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/logs:/var/log/nginx
+      - ./ssl/certificates:/etc/nginx/ssl
+    depends_on:
+      - healthcare-api
+    networks:
+      - healthcare_network
+
+  # Monitoring (Prometheus + Grafana)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: healthcare-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - healthcare_network
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: healthcare-grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - healthcare_network
+
+  # Elasticsearch for logging
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    container_name: healthcare-elasticsearch
+    restart: unless-stopped
+    environment:
+      - node.name=healthcare-es
+      - cluster.name=healthcare-cluster
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - healthcare_network
+
+  # Logstash
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.10.0
+    container_name: healthcare-logstash
+    restart: unless-stopped
+    volumes:
+      - ./logging/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+      - ./logs:/app/logs:ro
+    depends_on:
+      - elasticsearch
+    networks:
+      - healthcare_network
+
+  # Kibana
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.10.0
+    container_name: healthcare-kibana
+    restart: unless-stopped
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
+    networks:
+      - healthcare_network
+
+volumes:
+  mongodb_data:
+  redis_data:
+  healthcare_data:
+  prometheus_data:
+  grafana_data:
+  elasticsearch_data:
+
+networks:
+  healthcare_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

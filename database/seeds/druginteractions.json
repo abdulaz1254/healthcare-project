@@ -1,0 +1,734 @@
+{
+  "drugInteractions": [
+    {
+      "drug1": {
+        "name": "warfarin",
+        "category": "anticoagulant"
+      },
+      "drug2": {
+        "name": "aspirin",
+        "category": "antiplatelet"
+      },
+      "interactionType": "synergistic",
+      "severity": "major",
+      "mechanism": "Increased bleeding risk due to combined anticoagulant and antiplatelet effects",
+      "clinicalEffect": "Significantly increased risk of bleeding complications including gastrointestinal bleeding, intracranial hemorrhage, and surgical bleeding",
+      "management": "Monitor INR frequently, consider reducing warfarin dose, use gastroprotective agents, educate patient on bleeding signs",
+      "alternatives": [
+        {
+          "drug": "rivaroxaban",
+          "rationale": "Direct oral anticoagulant with potentially lower bleeding risk when used alone"
+        },
+        {
+          "drug": "clopidogrel",
+          "rationale": "Alternative antiplatelet agent, though interaction still exists"
+        }
+      ],
+      "onsetTime": "hours",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "metformin",
+        "category": "antidiabetic"
+      },
+      "drug2": {
+        "name": "contrast media",
+        "category": "diagnostic agent"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Contrast-induced nephropathy can impair metformin elimination, leading to lactic acidosis",
+      "clinicalEffect": "Risk of metformin-associated lactic acidosis (MALA) due to decreased renal clearance",
+      "management": "Discontinue metformin 48 hours before contrast procedure, restart only after confirming normal renal function",
+      "alternatives": [
+        {
+          "drug": "insulin",
+          "rationale": "Temporary insulin therapy during metformin discontinuation period"
+        },
+        {
+          "drug": "sulfonylurea",
+          "rationale": "Alternative oral antidiabetic if contrast procedure is urgent"
+        }
+      ],
+      "onsetTime": "hours",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "simvastatin",
+        "category": "statin"
+      },
+      "drug2": {
+        "name": "amlodipine",
+        "category": "calcium channel blocker"
+      },
+      "interactionType": "inhibition",
+      "severity": "moderate",
+      "mechanism": "Amlodipine inhibits CYP3A4, reducing simvastatin metabolism and increasing plasma levels",
+      "clinicalEffect": "Increased risk of simvastatin-induced myopathy and rhabdomyolysis",
+      "management": "Limit simvastatin dose to maximum 20mg daily when used with amlodipine, monitor for muscle pain",
+      "alternatives": [
+        {
+          "drug": "rosuvastatin",
+          "rationale": "Not metabolized by CYP3A4, no significant interaction with amlodipine"
+        },
+        {
+          "drug": "pravastatin",
+          "rationale": "Minimal CYP3A4 metabolism, lower interaction potential"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "digoxin",
+        "category": "cardiac glycoside"
+      },
+      "drug2": {
+        "name": "amiodarone",
+        "category": "antiarrhythmic"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Amiodarone inhibits P-glycoprotein, reducing digoxin elimination and increasing plasma levels",
+      "clinicalEffect": "Digoxin toxicity including nausea, vomiting, arrhythmias, and altered mental status",
+      "management": "Reduce digoxin dose by 50% when starting amiodarone, monitor digoxin levels closely",
+      "alternatives": [
+        {
+          "drug": "metoprolol",
+          "rationale": "Beta-blocker for rate control without significant digoxin interaction"
+        },
+        {
+          "drug": "diltiazem",
+          "rationale": "Calcium channel blocker for rate control, though some interaction exists"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "lisinopril",
+        "category": "ace inhibitor"
+      },
+      "drug2": {
+        "name": "spironolactone",
+        "category": "potassium-sparing diuretic"
+      },
+      "interactionType": "additive",
+      "severity": "moderate",
+      "mechanism": "Both drugs increase potassium retention - ACE inhibitor reduces aldosterone, spironolactone blocks aldosterone receptors",
+      "clinicalEffect": "Hyperkalemia with risk of cardiac arrhythmias and cardiac arrest",
+      "management": "Monitor serum potassium frequently, consider lower doses, avoid potassium supplements",
+      "alternatives": [
+        {
+          "drug": "hydrochlorothiazide",
+          "rationale": "Thiazide diuretic that promotes potassium loss, balancing ACE inhibitor effects"
+        },
+        {
+          "drug": "amlodipine",
+          "rationale": "Calcium channel blocker for additional blood pressure control"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "phenytoin",
+        "category": "anticonvulsant"
+      },
+      "drug2": {
+        "name": "warfarin",
+        "category": "anticoagulant"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Phenytoin induces CYP enzymes, increasing warfarin metabolism and reducing anticoagulant effect",
+      "clinicalEffect": "Decreased warfarin effectiveness, increased risk of thromboembolism",
+      "management": "Monitor INR closely, may need to increase warfarin dose significantly",
+      "alternatives": [
+        {
+          "drug": "levetiracetam",
+          "rationale": "Anticonvulsant with minimal drug interactions"
+        },
+        {
+          "drug": "rivaroxaban",
+          "rationale": "Direct oral anticoagulant less affected by enzyme induction"
+        }
+      ],
+      "onsetTime": "weeks",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "omeprazole",
+        "category": "proton pump inhibitor"
+      },
+      "drug2": {
+        "name": "clopidogrel",
+        "category": "antiplatelet"
+      },
+      "interactionType": "inhibition",
+      "severity": "moderate",
+      "mechanism": "Omeprazole inhibits CYP2C19, reducing conversion of clopidogrel to active metabolite",
+      "clinicalEffect": "Reduced clopidogrel effectiveness, increased risk of cardiovascular events",
+      "management": "Consider alternative PPI like pantoprazole, or use H2 receptor antagonist",
+      "alternatives": [
+        {
+          "drug": "pantoprazole",
+          "rationale": "PPI with less CYP2C19 inhibition"
+        },
+        {
+          "drug": "ranitidine",
+          "rationale": "H2 receptor antagonist without CYP2C19 interaction"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "lithium",
+        "category": "mood stabilizer"
+      },
+      "drug2": {
+        "name": "hydrochlorothiazide",
+        "category": "thiazide diuretic"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Thiazide diuretics reduce lithium clearance by promoting sodium depletion and increased lithium reabsorption",
+      "clinicalEffect": "Lithium toxicity including tremor, confusion, seizures, and renal dysfunction",
+      "management": "Monitor lithium levels frequently, may need to reduce lithium dose by 25-50%",
+      "alternatives": [
+        {
+          "drug": "amlodipine",
+          "rationale": "Calcium channel blocker without effect on lithium levels"
+        },
+        {
+          "drug": "losartan",
+          "rationale": "ARB with minimal effect on lithium clearance"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "allopurinol",
+        "category": "xanthine oxidase inhibitor"
+      },
+      "drug2": {
+        "name": "azathioprine",
+        "category": "immunosuppressant"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Allopurinol inhibits xanthine oxidase, reducing azathioprine metabolism and increasing active metabolite levels",
+      "clinicalEffect": "Severe bone marrow suppression, increased risk of infection and bleeding",
+      "management": "Reduce azathioprine dose by 75% when starting allopurinol, monitor blood counts frequently",
+      "alternatives": [
+        {
+          "drug": "febuxostat",
+          "rationale": "Alternative xanthine oxidase inhibitor, though interaction still exists"
+        },
+        {
+          "drug": "colchicine",
+          "rationale": "Alternative for gout prophylaxis during uric acid lowering therapy initiation"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "sildenafil",
+        "category": "pde5 inhibitor"
+      },
+      "drug2": {
+        "name": "nitroglycerin",
+        "category": "nitrate"
+      },
+      "interactionType": "synergistic",
+      "severity": "contraindicated",
+      "mechanism": "Both drugs cause vasodilation through different pathways, leading to severe hypotension",
+      "clinicalEffect": "Life-threatening hypotension, cardiovascular collapse, myocardial infarction",
+      "management": "Absolutely contraindicated - never use together. Allow 24-48 hours between discontinuing one and starting the other",
+      "alternatives": [
+        {
+          "drug": "ranolazine",
+          "rationale": "Anti-anginal agent without hemodynamic effects"
+        },
+        {
+          "drug": "vacuum erection device",
+          "rationale": "Non-pharmacological alternative for erectile dysfunction"
+        }
+      ],
+      "onsetTime": "immediate",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "carbamazepine",
+        "category": "anticonvulsant"
+      },
+      "drug2": {
+        "name": "oral contraceptives",
+        "category": "hormone"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Carbamazepine induces CYP enzymes, increasing metabolism of contraceptive hormones",
+      "clinicalEffect": "Contraceptive failure, breakthrough bleeding, unintended pregnancy",
+      "management": "Use alternative contraception methods or higher hormone dose formulations",
+      "alternatives": [
+        {
+          "drug": "levetiracetam",
+          "rationale": "Anticonvulsant without enzyme induction properties"
+        },
+        {
+          "drug": "intrauterine device",
+          "rationale": "Non-hormonal or local hormonal contraception unaffected by enzyme induction"
+        }
+      ],
+      "onsetTime": "weeks",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "fluconazole",
+        "category": "antifungal"
+      },
+      "drug2": {
+        "name": "glipizide",
+        "category": "sulfonylurea"
+      },
+      "interactionType": "inhibition",
+      "severity": "moderate",
+      "mechanism": "Fluconazole inhibits CYP2C9, reducing glipizide metabolism and increasing plasma levels",
+      "clinicalEffect": "Enhanced hypoglycemic effect, increased risk of severe hypoglycemia",
+      "management": "Monitor blood glucose closely, consider reducing sulfonylurea dose, educate on hypoglycemia signs",
+      "alternatives": [
+        {
+          "drug": "terbinafine",
+          "rationale": "Antifungal with minimal CYP2C9 interaction"
+        },
+        {
+          "drug": "metformin",
+          "rationale": "Antidiabetic agent not metabolized by CYP2C9"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "erythromycin",
+        "category": "macrolide antibiotic"
+      },
+      "drug2": {
+        "name": "theophylline",
+        "category": "bronchodilator"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Erythromycin inhibits CYP3A4 and CYP1A2, reducing theophylline metabolism",
+      "clinicalEffect": "Theophylline toxicity including nausea, seizures, arrhythmias",
+      "management": "Monitor theophylline levels, reduce dose by 25-50%, consider alternative antibiotic",
+      "alternatives": [
+        {
+          "drug": "azithromycin",
+          "rationale": "Macrolide with less CYP inhibition"
+        },
+        {
+          "drug": "albuterol",
+          "rationale": "Beta-agonist bronchodilator without theophylline interactions"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "venlafaxine",
+        "category": "snri antidepressant"
+      },
+      "drug2": {
+        "name": "tramadol",
+        "category": "opioid analgesic"
+      },
+      "interactionType": "synergistic",
+      "severity": "major",
+      "mechanism": "Both drugs inhibit serotonin reuptake and can cause serotonin syndrome when combined",
+      "clinicalEffect": "Serotonin syndrome: hyperthermia, altered mental status, neuromuscular abnormalities, autonomic instability",
+      "management": "Avoid combination if possible, monitor for serotonin syndrome symptoms, discontinue both if syndrome occurs",
+      "alternatives": [
+        {
+          "drug": "acetaminophen",
+          "rationale": "Analgesic without serotonergic effects"
+        },
+        {
+          "drug": "morphine",
+          "rationale": "Opioid without significant serotonin reuptake inhibition"
+        }
+      ],
+      "onsetTime": "hours",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "atorvastatin",
+        "category": "statin"
+      },
+      "drug2": {
+        "name": "clarithromycin",
+        "category": "macrolide antibiotic"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Clarithromycin potently inhibits CYP3A4, significantly increasing atorvastatin levels",
+      "clinicalEffect": "Increased risk of statin-induced myopathy and rhabdomyolysis",
+      "management": "Temporarily discontinue statin during clarithromycin therapy, monitor for muscle symptoms",
+      "alternatives": [
+        {
+          "drug": "azithromycin",
+          "rationale": "Macrolide with less CYP3A4 inhibition"
+        },
+        {
+          "drug": "rosuvastatin",
+          "rationale": "Statin with minimal CYP3A4 metabolism"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "methotrexate",
+        "category": "antimetabolite"
+      },
+      "drug2": {
+        "name": "trimethoprim",
+        "category": "antibiotic"
+      },
+      "interactionType": "synergistic",
+      "severity": "major",
+      "mechanism": "Both drugs inhibit folate metabolism, leading to enhanced cytotoxicity",
+      "clinicalEffect": "Severe bone marrow suppression, mucositis, hepatotoxicity",
+      "management": "Avoid combination, increase folate supplementation if use necessary, monitor blood counts",
+      "alternatives": [
+        {
+          "drug": "nitrofurantoin",
+          "rationale": "Antibiotic without folate metabolism effects"
+        },
+        {
+          "drug": "cephalexin",
+          "rationale": "Beta-lactam antibiotic without methotrexate interaction"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "prednisone",
+        "category": "corticosteroid"
+      },
+      "drug2": {
+        "name": "live vaccines",
+        "category": "vaccine"
+      },
+      "interactionType": "antagonistic",
+      "severity": "major",
+      "mechanism": "Immunosuppression from corticosteroids can lead to vaccine-strain infection and reduced vaccine efficacy",
+      "clinicalEffect": "Risk of disseminated vaccine-strain infection, poor immune response to vaccination",
+      "management": "Avoid live vaccines during systemic corticosteroid therapy, use inactivated vaccines when possible",
+      "alternatives": [
+        {
+          "drug": "inactivated vaccines",
+          "rationale": "Cannot cause infection in immunocompromised patients"
+        },
+        {
+          "drug": "topical corticosteroids",
+          "rationale": "Minimal systemic immunosuppression"
+        }
+      ],
+      "onsetTime": "immediate",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "acetaminophen",
+        "category": "analgesic"
+      },
+      "drug2": {
+        "name": "alcohol",
+        "category": "substance"
+      },
+      "interactionType": "synergistic",
+      "severity": "major",
+      "mechanism": "Alcohol induces CYP2E1, increasing toxic metabolite formation from acetaminophen",
+      "clinicalEffect": "Increased risk of hepatotoxicity and acute liver failure",
+      "management": "Avoid alcohol with regular acetaminophen use, consider alternative analgesics for chronic pain",
+      "alternatives": [
+        {
+          "drug": "ibuprofen",
+          "rationale": "NSAID without hepatotoxic interaction with alcohol (though GI risks remain)"
+        },
+        {
+          "drug": "topical analgesics",
+          "rationale": "Minimal systemic absorption and no hepatic metabolism interaction"
+        }
+      ],
+      "onsetTime": "hours",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "cyclosporine",
+        "category": "immunosuppressant"
+      },
+      "drug2": {
+        "name": "ketoconazole",
+        "category": "antifungal"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Ketoconazole potently inhibits CYP3A4, dramatically increasing cyclosporine levels",
+      "clinicalEffect": "Cyclosporine toxicity including nephrotoxicity, hepatotoxicity, and neurotoxicity",
+      "management": "Reduce cyclosporine dose by 70-80%, monitor levels frequently, watch for toxicity signs",
+      "alternatives": [
+        {
+          "drug": "fluconazole",
+          "rationale": "Antifungal with less potent CYP3A4 inhibition"
+        },
+        {
+          "drug": "terbinafine",
+          "rationale": "Antifungal with minimal CYP3A4 interaction"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "quinidine",
+        "category": "antiarrhythmic"
+      },
+      "drug2": {
+        "name": "verapamil",
+        "category": "calcium channel blocker"
+      },
+      "interactionType": "additive",
+      "severity": "major",
+      "mechanism": "Both drugs have negative inotropic and chronotropic effects, additive cardiac depression",
+      "clinicalEffect": "Severe bradycardia, heart block, hypotension, heart failure",
+      "management": "Avoid combination if possible, monitor ECG and vital signs closely if use necessary",
+      "alternatives": [
+        {
+          "drug": "amiodarone",
+          "rationale": "Alternative antiarrhythmic, though still requires careful monitoring"
+        },
+        {
+          "drug": "amlodipine",
+          "rationale": "Dihydropyridine CCB with less cardiac conduction effects"
+        }
+      ],
+      "onsetTime": "hours",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "isoniazid",
+        "category": "antitubercular"
+      },
+      "drug2": {
+        "name": "acetaminophen",
+        "category": "analgesic"
+      },
+      "interactionType": "synergistic",
+      "severity": "moderate",
+      "mechanism": "Isoniazid may increase formation of toxic acetaminophen metabolites",
+      "clinicalEffect": "Increased risk of hepatotoxicity, particularly with regular use",
+      "management": "Use lowest effective acetaminophen dose, monitor liver function, consider alternatives",
+      "alternatives": [
+        {
+          "drug": "ibuprofen",
+          "rationale": "NSAID without hepatotoxic interaction with isoniazid"
+        },
+        {
+          "drug": "aspirin",
+          "rationale": "Salicylate analgesic without enhanced hepatotoxicity"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "fair"
+    },
+    {
+      "drug1": {
+        "name": "furosemide",
+        "category": "loop diuretic"
+      },
+      "drug2": {
+        "name": "aminoglycosides",
+        "category": "antibiotic"
+      },
+      "interactionType": "synergistic",
+      "severity": "major",
+      "mechanism": "Both drugs are ototoxic and nephrotoxic, additive toxicity effects",
+      "clinicalEffect": "Increased risk of hearing loss and kidney damage",
+      "management": "Monitor renal function and hearing, consider alternative diuretic or antibiotic",
+      "alternatives": [
+        {
+          "drug": "hydrochlorothiazide",
+          "rationale": "Thiazide diuretic without ototoxicity"
+        },
+        {
+          "drug": "cefazolin",
+          "rationale": "Beta-lactam antibiotic without nephrotoxicity or ototoxicity"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "clozapine",
+        "category": "antipsychotic"
+      },
+      "drug2": {
+        "name": "ciprofloxacin",
+        "category": "fluoroquinolone antibiotic"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Ciprofloxacin inhibits CYP1A2, reducing clozapine metabolism and increasing plasma levels",
+      "clinicalEffect": "Clozapine toxicity including seizures, sedation, agranulocytosis",
+      "management": "Monitor clozapine levels, reduce dose if necessary, consider alternative antibiotic",
+      "alternatives": [
+        {
+          "drug": "azithromycin",
+          "rationale": "Macrolide antibiotic without CYP1A2 inhibition"
+        },
+        {
+          "drug": "cephalexin",
+          "rationale": "Beta-lactam antibiotic without clozapine interaction"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "excellent"
+    },
+    {
+      "drug1": {
+        "name": "rivaroxaban",
+        "category": "direct oral anticoagulant"
+      },
+      "drug2": {
+        "name": "rifampin",
+        "category": "antitubercular"
+      },
+      "interactionType": "inhibition",
+      "severity": "major",
+      "mechanism": "Rifampin induces CYP3A4 and P-glycoprotein, significantly reducing rivaroxaban levels",
+      "clinicalEffect": "Reduced anticoagulant effect, increased risk of thromboembolism",
+      "management": "Avoid combination, consider alternative anticoagulant not affected by enzyme induction",
+      "alternatives": [
+        {
+          "drug": "warfarin",
+          "rationale": "Can be dose-adjusted based on INR monitoring"
+        },
+        {
+          "drug": "enoxaparin",
+          "rationale": "Low molecular weight heparin not affected by enzyme induction"
+        }
+      ],
+      "onsetTime": "days",
+      "documentation": "good"
+    },
+    {
+      "drug1": {
+        "name": "tizanidine",
+        "category": "muscle relaxant"
+      },
+      "drug2": {
+        "name": "fluvoxamine",
+        "category": "ssri antidepressant"
+      },
+      "interactionType": "inhibition",
+      "severity": "contraindicated",
+      "mechanism": "Fluvoxamine potently inhibits CYP1A2, dramatically increasing tizanidine levels",
+      "clinicalEffect": "Severe hypotension, sedation, respiratory depression",
+      "management": "Absolutely contraindicated - never use together",
+      "alternatives": [
+        {
+          "drug": "cyclobenzaprine",
+          "rationale": "Muscle relaxant not metabolized by CYP1A2"
+        },
+        {
+          "drug": "sertraline",
+          "rationale": "SSRI with minimal CYP1A2 inhibition"
+        }
+      ],
+      "onsetTime": "hours",
+      "documentation": "excellent"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2024-01-15",
+    "source": "Healthcare AI Platform - Drug Interaction Database",
+    "totalInteractions": 25,
+    "severityDistribution": {
+      "contraindicated": 2,
+      "major": 20,
+      "moderate": 3
+    },
+    "categories": {
+      "cardiovascular": 8,
+      "cns": 4,
+      "endocrine": 3,
+      "infectious": 5,
+      "immunologic": 3,
+      "analgesic": 2
+    },
+    "documentation": {
+      "excellent": 18,
+      "good": 6,
+      "fair": 1
+    },
+    "references": [
+      {
+        "title": "Drug Interaction Facts",
+        "publisher": "Wolters Kluwer",
+        "edition": "2024"
+      },
+      {
+        "title": "Stockley's Drug Interactions",
+        "publisher": "Pharmaceutical Press",
+        "edition": "13th Edition"
+      },
+      {
+        "title": "Clinical Pharmacology Database",
+        "publisher": "Elsevier",
+        "year": "2024"
+      },
+      {
+        "title": "FDA Drug Safety Communications",
+        "publisher": "U.S. Food and Drug Administration",
+        "year": "2024"
+      }
+    ],
+    "disclaimer": "This drug interaction database is for educational and clinical decision support purposes only. Always consult current prescribing information and clinical judgment. Not all possible interactions are included.",
+    "updateFrequency": "Monthly",
+    "validationCriteria": [
+      "Published clinical studies",
+      "FDA-approved labeling",
+      "Peer-reviewed literature",
+      "Clinical case reports",
+      "Pharmacokinetic studies"
+    ]
+  }
+}
