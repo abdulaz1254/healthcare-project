@@ -1,0 +1,1831 @@
+/* ============================================================================
+ * HEALTHCARE AI PLATFORM - GLOBAL STYLES
+ * Global CSS styles and base configuration for the entire application
+ * ============================================================================ */
+
+/* ============================================================================
+ * FONT IMPORTS & TYPOGRAPHY SETUP
+ * ============================================================================ */
+
+/* Google Fonts - Inter (Primary) and JetBrains Mono (Monospace) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+/* Preload critical fonts */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Inter Regular'), local('Inter-Regular'),
+       url('/fonts/inter-v12-latin-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local('Inter Medium'), local('Inter-Medium'),
+       url('/fonts/inter-v12-latin-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('Inter SemiBold'), local('Inter-SemiBold'),
+       url('/fonts/inter-v12-latin-600.woff2') format('woff2');
+}
+
+/* ============================================================================
+ * CSS CUSTOM PROPERTIES - EXTENDED GLOBAL VARIABLES
+ * ============================================================================ */
+
+:root {
+  /* Enhanced Color System */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+
+  /* Gray Scale - Extended */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+
+  /* Application-Specific Colors */
+  --color-app-background: #fafbfc;
+  --color-app-foreground: #ffffff;
+  --color-app-muted: #f8f9fa;
+  --color-app-border: #e9ecef;
+  --color-app-input: #ffffff;
+  --color-app-ring: #0ea5e9;
+
+  /* Healthcare Professional Colors */
+  --color-doctor: #3b82f6;
+  --color-nurse: #8b5cf6;
+  --color-admin: #f59e0b;
+  --color-patient: #10b981;
+  --color-emergency: #ef4444;
+
+  /* Semantic Colors - Extended */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-success-900: #14532d;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-900: #78350f;
+
+  --color-error-50: #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+  --color-error-700: #b91c1c;
+  --color-error-900: #7f1d1d;
+
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+  --color-info-900: #1e3a8a;
+
+  /* Medical Chart Colors */
+  --color-chart-1: #3b82f6;
+  --color-chart-2: #ef4444;
+  --color-chart-3: #22c55e;
+  --color-chart-4: #f59e0b;
+  --color-chart-5: #8b5cf6;
+  --color-chart-6: #06b6d4;
+  --color-chart-7: #f97316;
+  --color-chart-8: #84cc16;
+
+  /* Typography Variables - Enhanced */
+  --font-family-system: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-family-heading: 'Inter', var(--font-family-system);
+  --font-family-body: 'Inter', var(--font-family-system);
+  --font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+  /* Line Heights - Extended */
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* Letter Spacing */
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+
+  /* Layout Variables */
+  --max-width-xs: 20rem;      /* 320px */
+  --max-width-sm: 24rem;      /* 384px */
+  --max-width-md: 28rem;      /* 448px */
+  --max-width-lg: 32rem;      /* 512px */
+  --max-width-xl: 36rem;      /* 576px */
+  --max-width-2xl: 42rem;     /* 672px */
+  --max-width-3xl: 48rem;     /* 768px */
+  --max-width-4xl: 56rem;     /* 896px */
+  --max-width-5xl: 64rem;     /* 1024px */
+  --max-width-6xl: 72rem;     /* 1152px */
+  --max-width-7xl: 80rem;     /* 1280px */
+  --max-width-screen-sm: 640px;
+  --max-width-screen-md: 768px;
+  --max-width-screen-lg: 1024px;
+  --max-width-screen-xl: 1280px;
+  --max-width-screen-2xl: 1536px;
+
+  /* Healthcare Layout Specific */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 64px;
+  --header-height: 64px;
+  --footer-height: 60px;
+  --dashboard-gap: 1.5rem;
+
+  /* Animation & Timing */
+  --animation-speed-fast: 150ms;
+  --animation-speed-normal: 250ms;
+  --animation-speed-slow: 350ms;
+  --animation-speed-slower: 500ms;
+
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-elastic: cubic-bezier(0.68, 0, 0.265, 1.55);
+
+  /* Medical Device Compatibility */
+  --touch-target-min: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Accessibility Variables */
+  --aa-normal-contrast: 4.5;
+  --aa-large-contrast: 3;
+  --aaa-normal-contrast: 7;
+  --aaa-large-contrast: 4.5;
+
+  /* Print Variables */
+  --print-font-size: 12pt;
+  --print-line-height: 1.4;
+  --print-margin: 0.5in;
+}
+
+/* ============================================================================
+ * THEME VARIATIONS
+ * ============================================================================ */
+
+/* Dark Theme */
+[data-theme="dark"],
+.theme-dark {
+  --color-app-background: #0a0a0a;
+  --color-app-foreground: #1a1a1a;
+  --color-app-muted: #262626;
+  --color-app-border: #404040;
+  --color-app-input: #1a1a1a;
+
+  /* Override semantic colors for dark mode */
+  --color-success-50: #0a2e0a;
+  --color-warning-50: #2e1f0a;
+  --color-error-50: #2e0a0a;
+  --color-info-50: #0a1a2e;
+
+  color-scheme: dark;
+}
+
+/* High Contrast Theme */
+[data-theme="high-contrast"],
+.theme-high-contrast {
+  --color-app-background: #000000;
+  --color-app-foreground: #ffffff;
+  --color-app-border: #ffffff;
+  --color-primary-600: #ffffff;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #ffffff;
+  --color-border-primary: #ffffff;
+  --focus-ring-width: 3px;
+}
+
+/* Reduced Motion Theme */
+[data-theme="reduced-motion"],
+.theme-reduced-motion {
+  --animation-speed-fast: 0ms;
+  --animation-speed-normal: 0ms;
+  --animation-speed-slow: 0ms;
+  --animation-speed-slower: 0ms;
+}
+
+/* Large Text Theme */
+[data-theme="large-text"],
+.theme-large-text {
+  --font-size-xs: 0.875rem;   /* 14px */
+  --font-size-sm: 1rem;       /* 16px */
+  --font-size-base: 1.125rem; /* 18px */
+  --font-size-lg: 1.25rem;    /* 20px */
+  --font-size-xl: 1.5rem;     /* 24px */
+  --font-size-2xl: 1.875rem;  /* 30px */
+  --font-size-3xl: 2.25rem;   /* 36px */
+  --font-size-4xl: 3rem;      /* 48px */
+}
+
+/* ============================================================================
+ * GLOBAL RESET & NORMALIZATION
+ * ============================================================================ */
+
+/* Modern CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Root Element */
+html {
+  font-size: 16px;
+  line-height: var(--line-height-normal);
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  tab-size: 4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Body Element */
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-app-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: 
+    background-color var(--animation-speed-normal) var(--ease-in-out),
+    color var(--animation-speed-normal) var(--ease-in-out);
+}
+
+/* Document Structure */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================================
+ * TYPOGRAPHY NORMALIZATION
+ * ============================================================================ */
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  margin-bottom: var(--spacing-md);
+}
+
+h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tighter);
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+}
+
+h4 {
+  font-size: var(--font-size-lg);
+}
+
+h5 {
+  font-size: var(--font-size-base);
+}
+
+h6 {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+/* Paragraphs and Text */
+p {
+  margin-bottom: var(--spacing-md);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Strong and Emphasis */
+strong,
+b {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+/* Small Text */
+small {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+/* Code Elements */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-family-mono);
+  font-size: 0.875em;
+}
+
+code {
+  background-color: var(--color-gray-100);
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--border-radius-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+pre {
+  background-color: var(--color-gray-50);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  overflow-x: auto;
+  margin-bottom: var(--spacing-lg);
+  line-height: var(--line-height-relaxed);
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Keyboard Input */
+kbd {
+  background-color: var(--color-gray-100);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-sm);
+  padding: 0.125rem 0.375rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  box-shadow: inset 0 -1px 0 var(--color-border-secondary);
+}
+
+/* ============================================================================
+ * LINK & INTERACTIVE ELEMENT STYLES
+ * ============================================================================ */
+
+/* Links */
+a {
+  color: var(--color-primary-600);
+  text-decoration: none;
+  transition: color var(--animation-speed-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-primary-700);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-primary-600);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--border-radius-sm);
+}
+
+/* Medical Links */
+a.medical-link {
+  color: var(--color-medical-info);
+  font-weight: var(--font-weight-medium);
+}
+
+a.medical-link:hover {
+  color: var(--color-info-700);
+}
+
+/* External Links */
+a[href^="http"]:not([href*="localhost"]):not([href*="127.0.0.1"])::after {
+  content: " ↗";
+  font-size: 0.875em;
+  opacity: 0.7;
+}
+
+/* ============================================================================
+ * LIST STYLES
+ * ============================================================================ */
+
+ul,
+ol {
+  margin-bottom: var(--spacing-lg);
+  padding-left: var(--spacing-xl);
+}
+
+li {
+  margin-bottom: var(--spacing-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+/* Custom List Styles */
+ul.unstyled {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.medical-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.medical-checklist li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+ul.medical-checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-medical-success);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Definition Lists */
+dl {
+  margin-bottom: var(--spacing-lg);
+}
+
+dt {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+dd {
+  margin-bottom: var(--spacing-md);
+  padding-left: var(--spacing-lg);
+  color: var(--color-text-secondary);
+}
+
+/* ============================================================================
+ * FORM ELEMENT NORMALIZATION
+ * ============================================================================ */
+
+/* Form Elements Base */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+/* Button Reset */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Input Reset */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+textarea,
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* Remove default input styling */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+
+/* Number Input Spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+/* Date/Time Inputs */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+/* File Input */
+input[type="file"] {
+  border: none;
+  background: transparent;
+  font-size: var(--font-size-sm);
+}
+
+input[type="file"]::-webkit-file-upload-button {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  margin-right: var(--spacing-md);
+  transition: background-color var(--animation-speed-fast) var(--ease-out);
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+  background-color: var(--color-primary-700);
+}
+
+/* ============================================================================
+ * MEDIA ELEMENTS
+ * ============================================================================ */
+
+/* Images */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* SVG */
+svg {
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* Figure */
+figure {
+  margin-bottom: var(--spacing-lg);
+}
+
+figcaption {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  text-align: center;
+  margin-top: var(--spacing-sm);
+  font-style: italic;
+}
+
+/* ============================================================================
+ * TABLE NORMALIZATION
+ * ============================================================================ */
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+}
+
+caption {
+  text-align: left;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ============================================================================
+ * ACCESSIBILITY ENHANCEMENTS
+ * ============================================================================ */
+
+/* Focus Management */
+*:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-primary-600);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Skip Navigation Link */
+.skip-nav-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-primary-600);
+  color: var(--color-white);
+  padding: 8px;
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+  z-index: 1000;
+  transition: top var(--animation-speed-fast) var(--ease-out);
+}
+
+.skip-nav-link:focus {
+  top: 6px;
+}
+
+/* Screen Reader Only Content */
+.visually-hidden,
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border-primary: #000000;
+    --color-text-primary: #000000;
+    --color-background-card: #ffffff;
+    --focus-ring-width: 3px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Force Colors Mode (Windows High Contrast) */
+@media (forced-colors: active) {
+  * {
+    forced-color-adjust: none;
+  }
+  
+  .forced-colors-adjust-auto {
+    forced-color-adjust: auto;
+  }
+}
+
+/* ============================================================================
+ * DEVICE & TOUCH OPTIMIZATIONS
+ * ============================================================================ */
+
+/* Touch Targets */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+a {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  touch-action: manipulation;
+}
+
+/* iOS Safari Zoom Prevention */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+  font-size: 16px;
+}
+
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  textarea,
+  select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Mobile Viewport Units Fix */
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.h-screen {
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ============================================================================
+ * SCROLLBAR CUSTOMIZATION
+ * ============================================================================ */
+
+/* Webkit Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-gray-100);
+  border-radius: var(--border-radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: var(--border-radius-full);
+  transition: background-color var(--animation-speed-fast) var(--ease-out);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+::-webkit-scrollbar-corner {
+  background-color: var(--color-gray-100);
+}
+
+/* Firefox Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) var(--color-gray-100);
+}
+
+/* ============================================================================
+ * SELECTION & HIGHLIGHTING
+ * ============================================================================ */
+
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+::-moz-selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+/* Medical Text Selection */
+.medical-content ::selection {
+  background-color: var(--color-medical-success);
+  color: var(--color-white);
+}
+
+/* ============================================================================
+ * PRINT STYLES
+ * ============================================================================ */
+
+@media print {
+  @page {
+    margin: var(--print-margin);
+    size: A4;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    background-color: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  body {
+    font-size: var(--print-font-size);
+    line-height: var(--print-line-height);
+    color: #000000;
+    background: transparent;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: #000000;
+    page-break-after: avoid;
+  }
+  
+  p, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+  
+  blockquote, pre {
+    page-break-inside: avoid;
+  }
+  
+  img {
+    page-break-inside: avoid;
+    max-width: 100% !important;
+  }
+  
+  thead {
+    display: table-header-group;
+  }
+  
+  tr, img {
+    page-break-inside: avoid;
+  }
+  
+  a {
+    text-decoration: underline;
+  }
+  
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+  }
+  
+  /* Print utilities */
+  .print-hidden {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .page-break-before {
+    page-break-before: always;
+  }
+  
+  .page-break-after {
+    page-break-after: always;
+  }
+  
+  .page-break-inside-avoid {
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================================================
+ * LOADING & ERROR STATES
+ * ============================================================================ */
+
+/* Loading States */
+.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.loading * {
+  cursor: wait !important;
+}
+
+/* Error States */
+.error {
+  color: var(--color-error-600);
+}
+
+.error-boundary {
+  padding: var(--spacing-xl);
+  text-align: center;
+  background-color: var(--color-error-50);
+  border: 1px solid var(--color-error-200);
+  border-radius: var(--border-radius-lg);
+  margin: var(--spacing-lg);
+}
+
+/* ============================================================================
+ * PERFORMANCE OPTIMIZATIONS
+ * ============================================================================ */
+
+/* GPU Acceleration for Animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-scroll {
+  will-change: scroll-position;
+}
+
+/* Contain Layout Shifts */
+.contain-layout {
+  contain: layout;
+}
+
+.contain-paint {
+  contain: paint;
+}
+
+.contain-size {
+  contain: size;
+}
+
+/* Critical Resource Hints */
+.preload-font {
+  font-display: swap;
+}
+
+/* ============================================================================
+ * UTILITY CLASSES
+ * ============================================================================ */
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+}
+
+@media (min-width: 640px) {
+  .container { max-width: 640px; }
+}
+
+@media (min-width: 768px) {
+  .container { max-width: 768px; }
+}
+
+@media (min-width: 1024px) {
+  .container { max-width: 1024px; }
+}
+
+@media (min-width: 1280px) {
+  .container { max-width: 1280px; }
+}
+
+@media (min-width: 1536px) {
+  .container { max-width: 1536px; }
+}
+
+/* Aspect Ratios */
+.aspect-square { aspect-ratio: 1 / 1; }
+.aspect-video { aspect-ratio: 16 / 9; }
+.aspect-4-3 { aspect-ratio: 4 / 3; }
+.aspect-3-2 { aspect-ratio: 3 / 2; }
+
+/* Object Fit */
+.object-contain { object-fit: contain; }
+.object-cover { object-fit: cover; }
+.object-fill { object-fit: fill; }
+.object-none { object-fit: none; }
+.object-scale-down { object-fit: scale-down; }
+
+/* Overflow */
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-visible { overflow: visible; }
+.overflow-scroll { overflow: scroll; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+
+/* Position */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+.static { position: static; }
+
+/* Z-Index */
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+.z-auto { z-index: auto; }
+
+/* ============================================================================
+ * MEDICAL/HEALTHCARE SPECIFIC GLOBALS
+ * ============================================================================ */
+
+/* Medical Icons Color Coding */
+.icon-vital-signs { color: var(--color-info-600); }
+.icon-medication { color: var(--color-warning-600); }
+.icon-appointment { color: var(--color-primary-600); }
+.icon-emergency { color: var(--color-error-600); }
+.icon-health-good { color: var(--color-success-600); }
+
+/* Healthcare Status Indicators */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--border-radius-full);
+  margin-right: var(--spacing-xs);
+}
+
+.status-indicator.online { background-color: var(--color-success-500); }
+.status-indicator.offline { background-color: var(--color-gray-400); }
+.status-indicator.busy { background-color: var(--color-error-500); }
+.status-indicator.away { background-color: var(--color-warning-500); }
+
+/* Medical Form Styling */
+.medical-form {
+  background-color: var(--color-app-foreground);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-app-border);
+}
+
+.medical-form .form-section {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-app-border);
+}
+
+.medical-form .form-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Emergency Styling */
+.emergency {
+  background-color: var(--color-error-50);
+  border-color: var(--color-error-500);
+  color: var(--color-error-900);
+}
+
+.emergency-text {
+  color: var(--color-error-600);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Critical Alert Styling */
+.critical-alert {
+  background-color: var(--color-error-600);
+  color: var(--color-white);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Medical Chart Defaults */
+.chart-medical {
+  font-family: var(--font-family-mono);
+  background-color: var(--color-app-foreground);
+  border: 1px solid var(--color-app-border);
+  border-radius: var(--border-radius-lg);
+}
+
+/* HIPAA Compliance Styling */
+.hipaa-protected {
+  border-left: 4px solid var(--color-warning-500);
+  background-color: var(--color-warning-50);
+  padding: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+}
+
+.hipaa-protected::before {
+  content: "🔒 HIPAA Protected Information";
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-warning-800);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* ============================================================================
+ * ENVIRONMENT SPECIFIC OVERRIDES
+ * ============================================================================ */
+
+/* Development Environment */
+.development-mode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--color-warning-500);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  z-index: 9999;
+  border-radius: 0 0 var(--border-radius-md) 0;
+}
+
+.development-mode::before {
+  content: "🚧 DEV MODE";
+}
+
+/* Staging Environment */
+.staging-mode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--color-info-500);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  z-index: 9999;
+  border-radius: 0 0 var(--border-radius-md) 0;
+}
+
+.staging-mode::before {
+  content: "🧪 STAGING";
+}
+
+/* ============================================================================
+ * BROWSER-SPECIFIC FIXES & ENHANCEMENTS
+ * ============================================================================ */
+
+/* Safari-specific fixes */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari viewport fix */
+  .ios-viewport-fix {
+    height: -webkit-fill-available;
+  }
+  
+  /* Safari input styling fix */
+  input[type="search"] {
+    appearance: textfield;
+  }
+  
+  /* Safari button styling */
+  button,
+  [role="button"] {
+    appearance: none;
+  }
+}
+
+/* Firefox-specific fixes */
+@-moz-document url-prefix() {
+  /* Firefox input number styling */
+  input[type="number"] {
+    appearance: textfield;
+  }
+  
+  /* Firefox button styling */
+  button::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* Edge/IE specific fixes */
+@supports (-ms-ime-align: auto) {
+  /* Edge input styling */
+  input::-ms-clear,
+  input::-ms-reveal {
+    display: none;
+  }
+  
+  /* Edge select styling */
+  select::-ms-expand {
+    display: none;
+  }
+}
+
+/* Chrome-specific fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  /* Chrome input autofill styling */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: var(--color-text-primary);
+    transition: background-color 5000s ease-in-out 0s;
+    box-shadow: inset 0 0 20px 20px var(--color-app-input);
+  }
+}
+
+/* ============================================================================
+ * ANIMATION UTILITIES & KEYFRAMES
+ * ============================================================================ */
+
+/* Loading Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+  20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+/* Medical-specific animations */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.3); }
+  70% { transform: scale(1); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Animation Classes */
+.animate-spin { animation: spin 1s linear infinite; }
+.animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.animate-bounce { animation: bounce 1s infinite; }
+.animate-shake { animation: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.animate-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+.animate-breathe { animation: breathe 4s ease-in-out infinite; }
+
+/* Transition Classes */
+.transition-none { transition: none; }
+.transition-all { transition: all var(--animation-speed-normal) var(--ease-in-out); }
+.transition-colors { transition: background-color var(--animation-speed-normal) var(--ease-in-out), border-color var(--animation-speed-normal) var(--ease-in-out), color var(--animation-speed-normal) var(--ease-in-out); }
+.transition-opacity { transition: opacity var(--animation-speed-normal) var(--ease-in-out); }
+.transition-shadow { transition: box-shadow var(--animation-speed-normal) var(--ease-in-out); }
+.transition-transform { transition: transform var(--animation-speed-normal) var(--ease-in-out); }
+
+/* Duration Classes */
+.duration-75 { transition-duration: 75ms; }
+.duration-100 { transition-duration: 100ms; }
+.duration-150 { transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.duration-300 { transition-duration: 300ms; }
+.duration-500 { transition-duration: 500ms; }
+.duration-700 { transition-duration: 700ms; }
+.duration-1000 { transition-duration: 1000ms; }
+
+/* ============================================================================
+ * MEDICAL DEVICE & RESPONSIVE DESIGN
+ * ============================================================================ */
+
+/* Tablet-specific styles */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body {
+    font-size: var(--font-size-lg);
+  }
+  
+  .tablet-optimized {
+    padding: var(--spacing-lg);
+  }
+  
+  /* Tablet touch targets */
+  button,
+  [role="button"],
+  a {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Large desktop/medical workstation */
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1800px;
+  }
+  
+  body {
+    font-size: var(--font-size-lg);
+  }
+  
+  h1 { font-size: var(--font-size-4xl); }
+  h2 { font-size: var(--font-size-3xl); }
+  h3 { font-size: var(--font-size-2xl); }
+}
+
+/* Medical monitor/kiosk mode */
+@media (min-width: 2560px) {
+  body {
+    font-size: 20px;
+  }
+  
+  .medical-kiosk {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  
+  button,
+  [role="button"] {
+    min-height: 60px;
+    min-width: 60px;
+    font-size: 18px;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-height: 600px) and (orientation: landscape) {
+  .landscape-optimized {
+    padding: var(--spacing-sm);
+  }
+  
+  .mobile-landscape-compact {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-tight);
+  }
+}
+
+/* ============================================================================
+ * COLOR BLINDNESS & ACCESSIBILITY PATTERNS
+ * ============================================================================ */
+
+/* Deuteranopia (red-green color blindness) support */
+.colorblind-deuteranopia {
+  --color-success: #0066cc;
+  --color-error: #cc6600;
+  --color-warning: #ffcc00;
+}
+
+/* Protanopia (red-green color blindness) support */
+.colorblind-protanopia {
+  --color-success: #0099cc;
+  --color-error: #ff6600;
+  --color-warning: #ffcc00;
+}
+
+/* Tritanopia (blue-yellow color blindness) support */
+.colorblind-tritanopia {
+  --color-success: #00cc66;
+  --color-error: #cc0066;
+  --color-warning: #cc6600;
+}
+
+/* Pattern-based alternatives for critical information */
+.pattern-success {
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, currentColor 2px, currentColor 4px);
+}
+
+.pattern-warning {
+  background-image: repeating-linear-gradient(90deg, transparent, transparent 3px, currentColor 3px, currentColor 6px);
+}
+
+.pattern-error {
+  background-image: repeating-linear-gradient(135deg, transparent, transparent 2px, currentColor 2px, currentColor 4px);
+}
+
+/* ============================================================================
+ * EMERGENCY & CRITICAL CARE MODES
+ * ============================================================================ */
+
+/* Emergency mode styling */
+.emergency-mode {
+  --color-primary: var(--color-error-600);
+  --color-background: var(--color-error-50);
+  --color-text-primary: var(--color-error-900);
+}
+
+.emergency-mode body {
+  background-color: var(--color-error-50);
+}
+
+.emergency-mode .critical-action {
+  background-color: var(--color-error-600);
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  animation: pulse 1s infinite;
+}
+
+/* Critical care dashboard */
+.critical-care-mode {
+  --font-size-base: 1.125rem;
+  --spacing-base: 1.5rem;
+}
+
+.critical-care-mode .vital-signs {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+}
+
+.critical-care-mode .alert-critical {
+  font-size: var(--font-size-xl);
+  padding: var(--spacing-xl);
+  background-color: var(--color-error-600);
+  color: var(--color-white);
+  text-align: center;
+  animation: heartbeat 1s infinite;
+}
+
+/* ============================================================================
+ * TELEMEDICINE & REMOTE CARE
+ * ============================================================================ */
+
+/* Video consultation optimizations */
+.telemedicine-mode {
+  --sidebar-width: 200px;
+  --video-aspect-ratio: 16/9;
+}
+
+.telemedicine-mode .video-container {
+  aspect-ratio: var(--video-aspect-ratio);
+  background-color: var(--color-black);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.telemedicine-mode .video-controls {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: var(--border-radius-full);
+  padding: var(--spacing-md);
+}
+
+/* Remote monitoring dashboard */
+.remote-monitoring {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-xl);
+  height: 100vh;
+}
+
+.remote-monitoring .patient-vitals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.remote-monitoring .vital-card {
+  background-color: var(--color-app-foreground);
+  border: 2px solid var(--color-app-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  text-align: center;
+  transition: border-color var(--animation-speed-fast) var(--ease-out);
+}
+
+.remote-monitoring .vital-card.abnormal {
+  border-color: var(--color-error-500);
+  animation: pulse 2s infinite;
+}
+
+/* ============================================================================
+ * PERFORMANCE & OPTIMIZATION UTILITIES
+ * ============================================================================ */
+
+/* Content visibility optimization */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 200px;
+}
+
+/* Image optimization */
+.img-optimized {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px 200px;
+}
+
+/* Font loading optimization */
+.font-loading {
+  font-display: swap;
+}
+
+/* Hardware acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Prevent layout shift */
+.prevent-layout-shift {
+  contain: layout style;
+}
+
+/* ============================================================================
+ * DEBUGGING & DEVELOPMENT UTILITIES
+ * ============================================================================ */
+
+/* Debug mode utilities */
+.debug * {
+  outline: 1px solid rgba(255, 0, 0, 0.3) !important;
+}
+
+.debug-grid {
+  background-image: 
+    linear-gradient(rgba(255, 0, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.debug-spacing {
+  background-color: rgba(0, 255, 0, 0.1) !important;
+}
+
+.debug-typography * {
+  background-color: rgba(0, 0, 255, 0.1) !important;
+}
+
+/* Performance monitoring */
+.perf-monitor {
+  position: fixed;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  z-index: 9999;
+  opacity: 0.8;
+}
+
+/* ============================================================================
+ * LEGACY BROWSER SUPPORT
+ * ============================================================================ */
+
+/* Fallbacks for older browsers */
+.legacy-grid {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.legacy-grid > * {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 250px;
+}
+
+/* IE11 specific fixes */
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  .ie11-fix {
+    display: -ms-flexbox;
+    flex-direction: column;
+  }
+}
+
+/* ============================================================================
+ * FINAL OVERRIDES & CLEANUP
+ * ============================================================================ */
+
+/* Ensure consistent box-sizing */
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Remove unwanted margins from last children */
+h1:last-child,
+h2:last-child,
+h3:last-child,
+h4:last-child,
+h5:last-child,
+h6:last-child,
+p:last-child,
+ul:last-child,
+ol:last-child,
+blockquote:last-child {
+  margin-bottom: 0;
+}
+
+/* Ensure buttons don't inherit text transform */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  text-transform: none;
+}
+
+/* Final accessibility cleanup */
+[hidden] {
+  display: none !important;
+}
+
+[disabled] {
+  cursor: not-allowed !important;
+  opacity: 0.6 !important;
+}
+
+/* Ensure focus is always visible */
+*:focus {
+  outline: var(--focus-ring-width) solid var(--color-primary-600);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Remove focus outline when not using keyboard */
+.js-focus-visible *:focus:not(.focus-visible) {
+  outline: none;
+}
+
+/* Ensure proper stacking context */
+.stacking-context {
+  isolation: isolate;
+}
+
+/* ============================================================================
+ * HEALTHCARE COMPLIANCE FOOTER
+ * ============================================================================ */
+
+/* 
+ * This CSS file is designed for healthcare applications and includes
+ * considerations for:
+ * - HIPAA compliance styling
+ * - Medical device compatibility
+ * - Accessibility standards (WCAG 2.1 AA)
+ * - Emergency care interfaces
+ * - Telemedicine optimization
+ * - Color blindness support
+ * - High contrast modes
+ * - Touch-friendly interfaces
+ * - Print optimization for medical records
+ * - Performance optimization for critical care systems
+ */

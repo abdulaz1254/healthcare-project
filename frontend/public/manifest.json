@@ -1,0 +1,507 @@
+{
+  "name": "HealthAI - AI-Powered Healthcare Platform",
+  "short_name": "HealthAI",
+  "description": "Comprehensive healthcare platform with AI doctor consultations, blood pressure monitoring, health tracking, and smart medical insights. Transform your health management with cutting-edge AI technology.",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "lang": "en-US",
+  "dir": "ltr",
+  
+  "categories": [
+    "health",
+    "medical", 
+    "lifestyle",
+    "productivity",
+    "utilities",
+    "wellness"
+  ],
+  
+  "iarc_rating_id": "e58c174a-81d2-5c3c-32cc-34b8de4a52e9",
+  
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon-32x32.png", 
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon-96x96.png",
+      "sizes": "96x96", 
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon-152x152.png",
+      "sizes": "152x152", 
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "mstile-150x150.png",
+      "sizes": "150x150",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png", 
+      "purpose": "maskable"
+    },
+    {
+      "src": "maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+
+  "screenshots": [
+    {
+      "src": "screenshots/desktop-dashboard-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "platform": "wide",
+      "label": "HealthAI Dashboard - Desktop View showing health metrics, AI consultation, and appointment management"
+    },
+    {
+      "src": "screenshots/desktop-ai-doctor.png", 
+      "sizes": "1280x800",
+      "type": "image/png",
+      "platform": "wide",
+      "label": "AI Doctor Consultation Interface - Get instant medical advice and health recommendations"
+    },
+    {
+      "src": "screenshots/desktop-health-tracker.png",
+      "sizes": "1280x800", 
+      "type": "image/png",
+      "platform": "wide",
+      "label": "Health Tracking Dashboard - Blood pressure monitoring, vital signs, and health analytics"
+    },
+    {
+      "src": "screenshots/mobile-dashboard-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png", 
+      "platform": "narrow",
+      "label": "Mobile Health Dashboard - Track your health on the go with our responsive mobile interface"
+    },
+    {
+      "src": "screenshots/mobile-bp-monitor.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "platform": "narrow", 
+      "label": "Blood Pressure Monitor - Easy-to-use mobile interface for tracking your cardiovascular health"
+    },
+    {
+      "src": "screenshots/mobile-ai-consultation.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "platform": "narrow",
+      "label": "AI Medical Consultation - 24/7 access to AI-powered medical advice on your mobile device"
+    }
+  ],
+
+  "shortcuts": [
+    {
+      "name": "Health Tracker",
+      "short_name": "Track Health", 
+      "description": "Monitor your vital signs, blood pressure, and health metrics",
+      "url": "/health-tracker",
+      "icons": [
+        {
+          "src": "icons/shortcut-health-tracker-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/shortcut-health-tracker-192x192.png", 
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AI Doctor",
+      "short_name": "AI Consult",
+      "description": "Get instant medical advice and health recommendations from AI",
+      "url": "/ai-doctor", 
+      "icons": [
+        {
+          "src": "icons/shortcut-ai-doctor-96x96.png",
+          "sizes": "96x96", 
+          "type": "image/png"
+        },
+        {
+          "src": "icons/shortcut-ai-doctor-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Blood Pressure Monitor", 
+      "short_name": "BP Monitor",
+      "description": "Track and analyze your blood pressure readings with AI insights",
+      "url": "/health-tracker?metric=blood-pressure",
+      "icons": [
+        {
+          "src": "icons/shortcut-bp-monitor-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/shortcut-bp-monitor-192x192.png",
+          "sizes": "192x192", 
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Book Appointment",
+      "short_name": "Appointments",
+      "description": "Schedule appointments with healthcare providers and specialists", 
+      "url": "/appointments",
+      "icons": [
+        {
+          "src": "icons/shortcut-appointments-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/shortcut-appointments-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Find Hospitals",
+      "short_name": "Hospitals", 
+      "description": "Locate nearby healthcare facilities and medical centers",
+      "url": "/hospitals",
+      "icons": [
+        {
+          "src": "icons/shortcut-hospitals-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/shortcut-hospitals-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Smart Diagnostics",
+      "short_name": "Diagnostics",
+      "description": "AI-powered symptom checker and health risk assessment",
+      "url": "/smart-diagnostic",
+      "icons": [
+        {
+          "src": "icons/shortcut-diagnostics-96x96.png", 
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/shortcut-diagnostics-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+
+  "related_applications": [],
+
+  "protocol_handlers": [
+    {
+      "protocol": "web+healthai",
+      "url": "/?protocol=%s"
+    }
+  ],
+
+  "file_handlers": [
+    {
+      "action": "/file-handler",
+      "accept": {
+        "text/csv": [".csv"],
+        "application/json": [".json"],
+        "text/plain": [".txt"]
+      },
+      "launch_type": "single-client"
+    }
+  ],
+
+  "share_target": {
+    "action": "/share-health-data",
+    "method": "POST", 
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "healthData",
+          "accept": [
+            "text/csv",
+            "application/json", 
+            "image/jpeg",
+            "image/png",
+            "application/pdf"
+          ]
+        }
+      ]
+    }
+  },
+
+  "capture_links": "existing-client-navigate",
+
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+
+  "handle_links": "preferred",
+
+  "permissions": [
+    "geolocation",
+    "notifications", 
+    "camera",
+    "microphone",
+    "persistent-storage",
+    "background-sync"
+  ],
+
+  "features": [
+    {
+      "name": "ai-doctor-consultation",
+      "required": false
+    },
+    {
+      "name": "blood-pressure-monitoring", 
+      "required": true
+    },
+    {
+      "name": "health-data-tracking",
+      "required": true
+    },
+    {
+      "name": "appointment-booking",
+      "required": false
+    },
+    {
+      "name": "hospital-finder", 
+      "required": false
+    },
+    {
+      "name": "emergency-alerts",
+      "required": false
+    },
+    {
+      "name": "medication-reminders",
+      "required": false
+    },
+    {
+      "name": "telemedicine",
+      "required": false
+    }
+  ],
+
+  "categories_custom": [
+    "blood-pressure-monitoring",
+    "ai-medical-consultation", 
+    "health-analytics",
+    "telemedicine",
+    "medical-records",
+    "appointment-scheduling",
+    "hospital-locator",
+    "medication-management"
+  ],
+
+  "scope_extensions": [
+    {
+      "origin": "https://api.healthai-platform.com"
+    },
+    {
+      "origin": "https://cdn.healthai-platform.com" 
+    }
+  ],
+
+  "display_decorations": {
+    "toolbar": "none",
+    "status_bar": "default" 
+  },
+
+  "widgets": [
+    {
+      "name": "Health Dashboard Widget",
+      "tag": "health-dashboard",
+      "template": "health-dashboard-template",
+      "ms_ac_template": "adaptive-card-health.json",
+      "data": "/api/widget/health-summary",
+      "description": "Quick overview of your health metrics and recent readings",
+      "screenshots": [
+        {
+          "src": "widgets/health-dashboard-widget.png",
+          "sizes": "256x256",
+          "label": "Health Dashboard Widget Preview"
+        }
+      ],
+      "icons": [
+        {
+          "src": "widgets/health-widget-icon-72x72.png", 
+          "sizes": "72x72"
+        }
+      ],
+      "auth": false,
+      "update": 300
+    },
+    {
+      "name": "Blood Pressure Widget",
+      "tag": "blood-pressure", 
+      "template": "bp-widget-template",
+      "ms_ac_template": "adaptive-card-bp.json", 
+      "data": "/api/widget/blood-pressure",
+      "description": "Latest blood pressure readings and trends",
+      "screenshots": [
+        {
+          "src": "widgets/bp-widget.png",
+          "sizes": "256x256", 
+          "label": "Blood Pressure Widget Preview"
+        }
+      ],
+      "icons": [
+        {
+          "src": "widgets/bp-widget-icon-72x72.png",
+          "sizes": "72x72"
+        }
+      ],
+      "auth": true,
+      "update": 600
+    },
+    {
+      "name": "Medication Reminder Widget",
+      "tag": "medication-reminder",
+      "template": "medication-widget-template", 
+      "ms_ac_template": "adaptive-card-medication.json",
+      "data": "/api/widget/medications",
+      "description": "Upcoming medication reminders and schedule",
+      "screenshots": [
+        {
+          "src": "widgets/medication-widget.png", 
+          "sizes": "256x256",
+          "label": "Medication Reminder Widget Preview"
+        }
+      ],
+      "icons": [
+        {
+          "src": "widgets/medication-widget-icon-72x72.png",
+          "sizes": "72x72"
+        }
+      ],
+      "auth": true,
+      "update": 900
+    }
+  ],
+
+  "experimental": {
+    "borderless": false,
+    "tabbed": false,
+    "homescreen": {
+      "fastlane": true
+    }
+  },
+
+  "custom": {
+    "healthcare_version": "1.0.0",
+    "medical_compliance": {
+      "hipaa": true,
+      "fda": "pending",
+      "gdpr": true,
+      "accessibility": "wcag_aa"
+    },
+    "supported_health_devices": [
+      "blood_pressure_monitors",
+      "fitness_trackers", 
+      "smart_scales",
+      "glucose_monitors",
+      "pulse_oximeters",
+      "thermometers"
+    ],
+    "ai_features": {
+      "symptom_checker": true,
+      "health_insights": true,
+      "risk_assessment": true,
+      "medication_interaction": true,
+      "appointment_optimization": true
+    },
+    "emergency_features": {
+      "emergency_contacts": true,
+      "location_sharing": true, 
+      "medical_id": true,
+      "critical_alerts": true
+    },
+    "analytics": {
+      "health_tracking": true,
+      "usage_patterns": true,
+      "outcomes_measurement": true,
+      "privacy_compliant": true
+    }
+  },
+
+  "gcm_sender_id": "103953800507",
+
+  "gcm_user_visible_only": true,
+
+  "offline_enabled": true,
+
+  "update_via_cache": "none",
+
+  "prefer_related_applications": false
+}

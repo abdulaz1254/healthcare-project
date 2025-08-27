@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ================================ -->
+  <!-- CORE DOCUMENT CONFIGURATION -->
+  <!-- ================================ -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  
+  <!-- ================================ -->
+  <!-- HEALTHCARE PLATFORM BRANDING -->
+  <!-- ================================ -->
+  <title>HealthAI - AI-Powered Healthcare Platform | Blood Pressure Monitoring & Medical Consultations</title>
+  <meta name="application-name" content="HealthAI Platform" />
+  <meta name="apple-mobile-web-app-title" content="HealthAI" />
+  
+  <!-- Primary Meta Description -->
+  <meta name="description" content="Transform your healthcare with HealthAI's AI-powered platform. Monitor blood pressure, track vital signs, get AI medical consultations, book appointments, and manage your health journey with cutting-edge technology." />
+  
+  <!-- Extended Keywords for Healthcare SEO -->
+  <meta name="keywords" content="healthcare AI, blood pressure monitor, AI doctor consultation, health tracking, medical app, telemedicine, digital health, vital signs monitoring, health analytics, medical AI, healthcare platform, smart diagnostics, health management, medical consultation online, blood pressure tracking, heart rate monitor, health metrics, AI medical advice, digital healthcare, health tech" />
+  
+  <!-- Author and Copyright -->
+  <meta name="author" content="HealthAI Platform Team" />
+  <meta name="copyright" content="© 2024 HealthAI Platform. All rights reserved." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  
+  <!-- ================================ -->
+  <!-- FAVICON AND ICONS -->
+  <!-- ================================ -->
+  <!-- Primary Favicon -->
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+  
+  <!-- Standard Favicon Sizes -->
+  <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="%PUBLIC_URL%/favicon-96x96.png" />
+  
+  <!-- Apple Touch Icons for iOS Healthcare App -->
+  <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon-180x180.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="%PUBLIC_URL%/apple-touch-icon-152x152.png" />
+  <link rel="apple-touch-icon" sizes="120x120" href="%PUBLIC_URL%/apple-touch-icon-120x120.png" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
+  
+  <!-- Android Chrome Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="%PUBLIC_URL%/android-chrome-512x512.png" />
+  
+  <!-- Safari Pinned Tab -->
+  <link rel="mask-icon" href="%PUBLIC_URL%/safari-pinned-tab.svg" color="#2563eb" />
+  
+  <!-- ================================ -->
+  <!-- PROGRESSIVE WEB APP (PWA) -->
+  <!-- ================================ -->
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  
+  <!-- Theme Colors for Healthcare Branding -->
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="msapplication-navbutton-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="#2563eb" />
+  
+  <!-- Windows Tiles -->
+  <meta name="msapplication-TileColor" content="#2563eb" />
+  <meta name="msapplication-TileImage" content="%PUBLIC_URL%/mstile-144x144.png" />
+  <meta name="msapplication-config" content="%PUBLIC_URL%/browserconfig.xml" />
+  
+  <!-- ================================ -->
+  <!-- HEALTHCARE SECURITY & PRIVACY -->
+  <!-- ================================ -->
+  <!-- Content Security Policy for Medical Data -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' blob:; frame-src 'self' https:;" />
+  
+  <!-- HIPAA Compliance Indicators -->
+  <meta name="health-data-protection" content="HIPAA Compliant" />
+  <meta name="data-encryption" content="AES-256 End-to-End Encryption" />
+  <meta name="medical-disclaimer" content="This platform provides general health information and AI-assisted insights. Always consult with qualified healthcare professionals for medical advice, diagnosis, or treatment." />
+  
+  <!-- Referrer Policy for Medical Privacy -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  
+  <!-- ================================ -->
+  <!-- SOCIAL MEDIA & OPEN GRAPH -->
+  <!-- ================================ -->
+  <!-- Open Graph for Healthcare Platform -->
+  <meta property="og:title" content="HealthAI - AI-Powered Healthcare Platform" />
+  <meta property="og:description" content="Revolutionary healthcare platform with AI doctor consultations, blood pressure monitoring, health tracking, and smart medical insights. Transform your health management today." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://healthai-platform.com" />
+  <meta property="og:site_name" content="HealthAI Platform" />
+  <meta property="og:image" content="%PUBLIC_URL%/og-image-healthcare.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HealthAI Platform - AI-Powered Healthcare Dashboard" />
+  <meta property="og:locale" content="en_US" />
+  
+  <!-- Twitter Card for Medical Platform -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HealthAI - AI Healthcare Platform" />
+  <meta name="twitter:description" content="AI-powered healthcare at your fingertips. Monitor vitals, consult AI doctors, track health metrics, and book appointments seamlessly." />
+  <meta name="twitter:image" content="%PUBLIC_URL%/twitter-card-healthcare.png" />
+  <meta name="twitter:image:alt" content="HealthAI Healthcare Dashboard with AI Features" />
+  <meta name="twitter:creator" content="@HealthAIPlatform" />
+  <meta name="twitter:site" content="@HealthAIPlatform" />
+  
+  <!-- Additional Social Platforms -->
+  <meta property="fb:app_id" content="your-facebook-app-id" />
+  <meta property="article:publisher" content="https://www.facebook.com/HealthAIPlatform" />
+  
+  <!-- ================================ -->
+  <!-- PERFORMANCE & OPTIMIZATION -->
+  <!-- ================================ -->
+  <!-- DNS Prefetch for External Resources -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+  <link rel="dns-prefetch" href="//api.healthai-platform.com" />
+  <link rel="dns-prefetch" href="//cdn.healthai-platform.com" />
+  <link rel="dns-prefetch" href="//analytics.google.com" />
+  
+  <!-- Preconnect for Critical Resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.healthai-platform.com" />
+  
+  <!-- Resource Hints for Healthcare Assets -->
+  <link rel="preload" href="%PUBLIC_URL%/fonts/healthcare-icons.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%PUBLIC_URL%/css/critical-healthcare.css" as="style" />
+  
+  <!-- ================================ -->
+  <!-- FONTS FOR HEALTHCARE UI -->
+  <!-- ================================ -->
+  <!-- Google Fonts for Professional Healthcare Design -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  
+  <!-- Medical Icons Font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- ================================ -->
+  <!-- STRUCTURED DATA FOR HEALTHCARE -->
+  <!-- ================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HealthAI Platform",
+    "description": "AI-powered healthcare platform for blood pressure monitoring, health tracking, and medical consultations",
+    "url": "https://healthai-platform.com",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "HealthAI Platform Team",
+      "url": "https://healthai-platform.com/about"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "HealthAI Platform",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://healthai-platform.com/logo-512x512.png"
+      }
+    },
+    "featureList": [
+      "AI Doctor Consultations",
+      "Blood Pressure Monitoring", 
+      "Health Data Tracking",
+      "Appointment Booking",
+      "Medical History Management",
+      "Emergency Health Alerts",
+      "Health Analytics Dashboard",
+      "Medication Reminders"
+    ],
+    "screenshot": "https://healthai-platform.com/screenshot-dashboard.png",
+    "softwareVersion": "1.0.0",
+    "releaseNotes": "Launch version with core healthcare features",
+    "requirements": "Modern web browser with JavaScript enabled",
+    "permissions": "Location access for nearby hospitals, camera for document scanning",
+    "applicationSubCategory": "Medical",
+    "countriesSupported": ["US", "CA", "UK", "AU"],
+    "inLanguage": "en-US"
+  }
+  </script>
+
+  <!-- Medical Organization Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "name": "HealthAI Platform",
+    "description": "Digital healthcare platform providing AI-powered medical consultations and health monitoring services",
+    "url": "https://healthai-platform.com",
+    "logo": "https://healthai-platform.com/logo-medical.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-800-HEALTH-AI",
+      "contactType": "customer service",
+      "availableLanguage": ["English"],
+      "areaServed": "US"
+    },
+    "medicalSpecialty": [
+      "General Medicine",
+      "Cardiology", 
+      "Internal Medicine",
+      "Preventive Medicine",
+      "Digital Health"
+    ],
+    "availableService": [
+      {
+        "@type": "MedicalService",
+        "name": "AI Health Consultation",
+        "description": "24/7 AI-powered medical consultations and health advice"
+      },
+      {
+        "@type": "MedicalService", 
+        "name": "Vital Signs Monitoring",
+        "description": "Blood pressure, heart rate, and health metrics tracking"
+      },
+      {
+        "@type": "MedicalService",
+        "name": "Health Records Management", 
+        "description": "Secure digital health records and medical history tracking"
+      }
+    ]
+  }
+  </script>
+
+  <!-- ================================ -->
+  <!-- ANALYTICS & MONITORING -->
+  <!-- ================================ -->
+  <!-- Google Analytics 4 for Healthcare Platform -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID', {
+      anonymize_ip: true,
+      respect_privacy: true,
+      allow_google_signals: false, // HIPAA compliance
+      custom_map: {
+        'custom_parameter_1': 'user_type',
+        'custom_parameter_2': 'health_feature_used'
+      }
+    });
+    
+    // Healthcare-specific event tracking
+    gtag('config', 'GA_MEASUREMENT_ID', {
+      custom_map: {
+        'dimension1': 'user_health_category',
+        'dimension2': 'ai_consultation_type', 
+        'dimension3': 'health_metric_type'
+      }
+    });
+  </script>
+
+  <!-- Hotjar for UX Analysis (Privacy Compliant) -->
+  <script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid: 'YOUR_HOTJAR_ID', hjsv:6, hjPII: true}; // HIPAA: No PII collection
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+
+  <!-- ================================ -->
+  <!-- HEALTHCARE ACCESSIBILITY -->
+  <!-- ================================ -->
+  <!-- Skip to Main Content for Screen Readers -->
+  <style>
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 6px;
+      background: #2563eb;
+      color: white;
+      padding: 8px;
+      text-decoration: none;
+      z-index: 9999;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: 6px;
+    }
+    
+    /* Critical CSS for Healthcare Loading */
+    .healthcare-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    .loading-content {
+      text-align: center;
+      color: white;
+    }
+    
+    .medical-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    /* High Contrast Mode Support */
+    @media (prefers-contrast: high) {
+      .healthcare-loading {
+        background: #000;
+        color: #fff;
+      }
+    }
+    
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      .medical-icon {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- ================================ -->
+  <!-- CRITICAL CSS INLINED -->
+  <!-- ================================ -->
+  <style>
+    /* Critical above-the-fold styles */
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    
+    #root {
+      min-height: 100vh;
+    }
+    
+    /* Healthcare color variables */
+    :root {
+      --healthcare-primary: #2563eb;
+      --healthcare-secondary: #10b981; 
+      --healthcare-accent: #f59e0b;
+      --healthcare-danger: #ef4444;
+      --healthcare-success: #059669;
+      --healthcare-gray: #64748b;
+      --healthcare-light: #f1f5f9;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================================ -->
+  <!-- ACCESSIBILITY & SCREEN READERS -->
+  <!-- ================================ -->
+  <!-- Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- Screen Reader Announcements -->
+  <div id="announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+  
+  <!-- ================================ -->
+  <!-- NO SCRIPT FALLBACK -->
+  <!-- ================================ -->
+  <noscript>
+    <div style="background: #fee2e2; border: 2px solid #fecaca; color: #991b1b; padding: 20px; margin: 20px; border-radius: 8px; font-family: system-ui, sans-serif;">
+      <h2 style="color: #991b1b; margin-top: 0;">🏥 JavaScript Required for HealthAI Platform</h2>
+      <p><strong>To use HealthAI's healthcare features, please enable JavaScript in your browser.</strong></p>
+      
+      <div style="background: white; padding: 15px; margin: 15px 0; border-radius: 6px; border: 1px solid #fecaca;">
+        <h3 style="color: #7c2d12; margin-top: 0;">Healthcare Features Requiring JavaScript:</h3>
+        <ul style="margin: 10px 0;">
+          <li>🤖 AI Doctor Consultations</li>
+          <li>📊 Blood Pressure Monitoring</li>
+          <li>📱 Health Data Tracking</li>
+          <li>📅 Appointment Booking</li>
+          <li>🏥 Hospital Finder</li>
+          <li>💊 Medication Reminders</li>
+        </ul>
+      </div>
+      
+      <h3 style="color: #7c2d12;">How to Enable JavaScript:</h3>
+      <details style="margin: 10px 0;">
+        <summary style="cursor: pointer; color: #2563eb; font-weight: 600;">Chrome Instructions</summary>
+        <ol style="margin: 10px 0; padding-left: 20px;">
+          <li>Click the three dots menu (⋮) in the top-right corner</li>
+          <li>Select "Settings"</li>
+          <li>Click "Privacy and security" → "Site Settings"</li>
+          <li>Click "JavaScript"</li>
+          <li>Select "Sites can use Javascript"</li>
+        </ol>
+      </details>
+      
+      <details style="margin: 10px 0;">
+        <summary style="cursor: pointer; color: #2563eb; font-weight: 600;">Safari Instructions</summary>
+        <ol style="margin: 10px 0; padding-left: 20px;">
+          <li>Click "Safari" in the top menu</li>
+          <li>Select "Preferences"</li>
+          <li>Click the "Security" tab</li>
+          <li>Check "Enable JavaScript"</li>
+        </ol>
+      </details>
+      
+      <p style="margin-top: 20px;">
+        <strong>Need Help?</strong> Contact our support team at 
+        <a href="mailto:support@healthai-platform.com" style="color: #2563eb;">support@healthai-platform.com</a>
+      </p>
+    </div>
+  </noscript>
+
+  <!-- ================================ -->
+  <!-- MAIN APPLICATION ROOT -->
+  <!-- ================================ -->
+  <div id="root">
+    <!-- Loading Screen for Healthcare Platform -->
+    <div class="healthcare-loading">
+      <div class="loading-content">
+        <div class="medical-icon">🏥</div>
+        <h1 style="margin: 0; font-size: 1.5rem; font-weight: 600;">HealthAI Platform</h1>
+        <p style="margin: 0.5rem 0 0; opacity: 0.9;">Loading your healthcare dashboard...</p>
+        <div style="margin-top: 1rem;">
+          <div style="display: inline-block; width: 40px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; overflow: hidden;">
+            <div style="width: 100%; height: 100%; background: white; border-radius: 2px; animation: loading 1.5s infinite ease-in-out;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================ -->
+  <!-- BROWSER COMPATIBILITY CHECKS -->
+  <!-- ================================ -->
+  <script>
+    // Check for modern browser features required for healthcare platform
+    (function() {
+      const requiredFeatures = {
+        localStorage: typeof(Storage) !== "undefined",
+        promises: typeof Promise !== "undefined", 
+        fetch: typeof fetch !== "undefined",
+        webCrypto: window.crypto && window.crypto.subtle,
+        geolocation: navigator.geolocation,
+        notifications: "Notification" in window
+      };
+      
+      const missingFeatures = Object.keys(requiredFeatures).filter(feature => !requiredFeatures[feature]);
+      
+      if (missingFeatures.length > 0) {
+        const upgradeMessage = document.createElement('div');
+        upgradeMessage.innerHTML = `
+          <div style="background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; padding: 15px; position: fixed; top: 0; left: 0; right: 0; z-index: 10000; font-family: system-ui, sans-serif; text-align: center;">
+            <strong>🏥 Browser Update Recommended</strong><br>
+            For the best HealthAI experience, please update your browser.<br>
+            Missing features: ${missingFeatures.join(', ')}<br>
+            <a href="https://browsehappy.com/" target="_blank" style="color: #2563eb; text-decoration: underline;">Update Browser</a>
+            <button onclick="this.parentElement.remove()" style="float: right; background: none; border: none; font-size: 18px; cursor: pointer;">×</button>
+          </div>
+        `;
+        document.body.appendChild(upgradeMessage);
+      }
+    })();
+  </script>
+
+  <!-- ================================ -->
+  <!-- SERVICE WORKER REGISTRATION -->
+  <!-- ================================ -->
+  <script>
+    // Register service worker for PWA functionality
+    if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+          .then(function(registration) {
+            console.log('🏥 HealthAI Service Worker registered successfully');
+            
+            // Check for updates
+            registration.addEventListener('updatefound', function() {
+              const newWorker = registration.installing;
+              newWorker.addEventListener('statechange', function() {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  // New version available
+                  if (confirm('🏥 New version of HealthAI is available! Update now?')) {
+                    window.location.reload();
+                  }
+                }
+              });
+            });
+          })
+          .catch(function(error) {
+            console.log('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+  <!-- Loading Animation Keyframes -->
+  <style>
+    @keyframes loading {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</body>
+</html>
